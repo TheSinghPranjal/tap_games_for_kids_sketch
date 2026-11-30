@@ -3,13 +3,15 @@ import 'dart:math';
 
 import 'package:flutter/material.dart' hide Ink;
 
-import '../app_scope.dart';
+import '../app/app_scope.dart';
 import '../art/critters.dart';
 import '../art/objects.dart';
+import '../art/pond_scene.dart';
 import '../core/sketch/ink.dart';
 import '../core/sketch/pen.dart';
 import '../l10n/l10n.dart';
 import '../ui/sketch_widgets.dart';
+import '../ui/title_sign.dart';
 import 'home_screen.dart';
 
 /// Opening splash: the pond scene, cheering mascot on the title sign, a few

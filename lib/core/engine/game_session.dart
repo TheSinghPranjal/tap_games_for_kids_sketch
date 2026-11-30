@@ -4,9 +4,9 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
+import '../audio/audio_manager.dart';
 import '../rewards/reward_service.dart';
-import 'app_settings.dart';
-import 'audio_manager.dart';
+import '../settings/app_settings.dart';
 import 'game_definition.dart';
 import 'game_scene.dart';
 

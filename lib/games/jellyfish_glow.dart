@@ -248,13 +248,8 @@ class JellyfishGlowScene extends GameScene {
   String get progressText => tr.progSaved(saved);
 
   @override
-  void paintProgressIcon(Canvas c, Size s) => sprite(
-    c,
-    'jelly-0-false',
-    s.center(Offset.zero),
-    (c) => Critters.jellyfish(c, Ink.pink, seed: 1),
-    scale: s.width / 52,
-  );
+  void paintProgressIcon(Canvas c, Size s) =>
+      sprite(c, 'jelly-0-false', s.center(Offset.zero), (c) => Critters.jellyfish(c, Ink.pink), scale: s.width / 52);
 }
 
 final jellyfishGlowGame = GameDefinition(
@@ -270,7 +265,7 @@ final jellyfishGlowGame = GameDefinition(
   thumbnail: (c, s) {
     Thumb.scene(c, s, _deep);
     Thumb.put(c, s, 0.5, 1.02, (c) => groundBand(c, const Rect.fromLTRB(-200, -16, 200, 10), Ink.sand));
-    Thumb.put(c, s, 0.5, 0.5, (c) => Critters.babyDiver(c), scale: 0.7);
+    Thumb.put(c, s, 0.5, 0.5, Critters.babyDiver, scale: 0.7);
     for (final (x, y, col) in [(0.18, 0.4, Ink.pink), (0.82, 0.32, Ink.purple), (0.8, 0.75, Ink.sky)]) {
       Thumb.put(c, s, x, y, (c) {
         c.drawCircle(Offset.zero, 30, Pen.fillPaint(col.withValues(alpha: 0.25)));

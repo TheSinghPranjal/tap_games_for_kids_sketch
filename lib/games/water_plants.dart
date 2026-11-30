@@ -96,7 +96,7 @@ class WaterPlantsScene extends GameScene {
             p
               ..state = _Pl.bloom
               ..t = 0;
-            fx.burst(Offset(p.x, potY - 120), colors: [_bloomColors[p.color], Ink.yellow], count: 8);
+            fx.burst(Offset(p.x, potY - 120), colors: [_bloomColors[p.color], Ink.yellow]);
           }
         case _Pl.bloom:
           if (p.t > _bloomTime) {
@@ -186,7 +186,7 @@ class WaterPlantsScene extends GameScene {
       for (final a in [-2.4, -0.7]) {
         c.save();
         c.rotate(a);
-        Nature.leaf(c, 18, color: Ink.mint, width: 0.45, seed: p.color);
+        Nature.leaf(c, 18, width: 0.45, seed: p.color);
         c.restore();
       }
     }
@@ -196,7 +196,7 @@ class WaterPlantsScene extends GameScene {
   @override
   void paintBackground(Canvas c) {
     c.drawRect(GameScene.worldRect, Pen.fillPaint(Ink.tint(Ink.sky, 0.35)));
-    Paper.gridOverlay(c, GameScene.worldRect, alpha: 0.3, cell: 20);
+    Paper.gridOverlay(c, GameScene.worldRect, alpha: 0.3);
     c.save();
     c.translate(56, 70);
     Nature.sun(c, 26);

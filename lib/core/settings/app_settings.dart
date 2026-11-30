@@ -1,12 +1,22 @@
-import 'package:flutter/material.dart' show ThemeMode;
-import 'package:flutter/foundation.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:async';
 
-/// Every player preference, persisted with shared_preferences: language,
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart' show ThemeMode;
+
+import 'settings_store.dart';
+
+/// Every player preference, persisted through a [SettingsStore]: language,
 /// theme, sound effects, music, vibration, accessibility (reduced motion,
 /// little-kid mode) and favourites. Acts as the AccessibilityController for
 /// all games.
 class AppSettings extends ChangeNotifier {
+  AppSettings({SettingsStore? store}) : _store = store ?? PrefsSettingsStore();
+
+  final SettingsStore _store;
+
+  /// Writes are skipped until [load] has run (e.g. in widget tests).
+  bool _loaded = false;
+
   static const _kMuted = 'settings.muted';
   static const _kMusic = 'settings.music';
   static const _kVibration = 'settings.vibration';
@@ -37,10 +47,10 @@ class AppSettings extends ChangeNotifier {
   bool get effectiveReducedMotion => reducedMotion || systemReducedMotion;
   bool get soundOn => !muted;
 
-  SharedPreferences? _prefs;
-
   Future<void> load() async {
-    final p = _prefs = await SharedPreferences.getInstance();
+    final p = _store;
+    await p.init();
+    _loaded = true;
     muted = p.getBool(_kMuted) ?? false;
     musicOn = p.getBool(_kMusic) ?? true;
     vibrationOn = p.getBool(_kVibration) ?? true;
@@ -54,23 +64,23 @@ class AppSettings extends ChangeNotifier {
     notifyListeners();
   }
 
-  void setMuted(bool v) => _set(() => muted = v, () => _prefs?.setBool(_kMuted, v));
+  void setMuted(bool v) => _set(() => muted = v, () => _store.setBool(_kMuted, v));
   void setSoundOn(bool v) => setMuted(!v);
-  void setMusicOn(bool v) => _set(() => musicOn = v, () => _prefs?.setBool(_kMusic, v));
-  void setVibrationOn(bool v) => _set(() => vibrationOn = v, () => _prefs?.setBool(_kVibration, v));
-  void setLanguage(String code) => _set(() => languageCode = code, () => _prefs?.setString(_kLanguage, code));
-  void setThemeMode(ThemeMode m) => _set(() => themeMode = m, () => _prefs?.setString(_kTheme, m.name));
-  void setReducedMotion(bool v) => _set(() => reducedMotion = v, () => _prefs?.setBool(_kReduced, v));
-  void setSimpleMode(bool v) => _set(() => simpleMode = v, () => _prefs?.setBool(_kSimple, v));
+  void setMusicOn(bool v) => _set(() => musicOn = v, () => _store.setBool(_kMusic, v));
+  void setVibrationOn(bool v) => _set(() => vibrationOn = v, () => _store.setBool(_kVibration, v));
+  void setLanguage(String code) => _set(() => languageCode = code, () => _store.setString(_kLanguage, code));
+  void setThemeMode(ThemeMode m) => _set(() => themeMode = m, () => _store.setString(_kTheme, m.name));
+  void setReducedMotion(bool v) => _set(() => reducedMotion = v, () => _store.setBool(_kReduced, v));
+  void setSimpleMode(bool v) => _set(() => simpleMode = v, () => _store.setBool(_kSimple, v));
 
   void toggleFavorite(String gameId) => _set(
     () => favorites.contains(gameId) ? favorites.remove(gameId) : favorites.add(gameId),
-    () => _prefs?.setStringList(_kFav, favorites.toList()),
+    () => _store.setStringList(_kFav, favorites.toList()),
   );
 
-  void _set(void Function() change, void Function() persist) {
+  void _set(void Function() change, Future<void> Function() persist) {
     change();
-    persist();
+    if (_loaded) unawaited(persist());
     notifyListeners();
   }
 }

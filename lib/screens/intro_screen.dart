@@ -2,9 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart' hide Ink;
 
-import '../app_scope.dart';
+import '../app/app_scope.dart';
 import '../art/objects.dart';
-import '../core/engine/audio_manager.dart';
+import '../core/audio/audio_manager.dart';
 import '../core/engine/game_definition.dart';
 import '../core/rewards/reward_service.dart';
 import '../core/sketch/ink.dart';

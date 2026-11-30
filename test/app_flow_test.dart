@@ -1,16 +1,16 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:tap_games_for_kids_sketch/core/engine/app_settings.dart';
-import 'package:tap_games_for_kids_sketch/core/engine/audio_manager.dart';
+import 'package:tap_games_for_kids_sketch/app/app.dart';
+import 'package:tap_games_for_kids_sketch/core/audio/audio_manager.dart';
 import 'package:tap_games_for_kids_sketch/core/engine/game_definition.dart';
 import 'package:tap_games_for_kids_sketch/core/rewards/reward_service.dart';
 import 'package:tap_games_for_kids_sketch/core/rewards/reward_store.dart';
+import 'package:tap_games_for_kids_sketch/core/settings/app_settings.dart';
 import 'package:tap_games_for_kids_sketch/games/catalog.dart';
-import 'package:tap_games_for_kids_sketch/main.dart';
-import 'package:tap_games_for_kids_sketch/screens/intro_screen.dart';
 import 'package:tap_games_for_kids_sketch/screens/home_screen.dart';
 import 'package:tap_games_for_kids_sketch/screens/hub_screen.dart';
+import 'package:tap_games_for_kids_sketch/screens/intro_screen.dart';
 import 'package:tap_games_for_kids_sketch/screens/play_screen.dart';
 import 'package:tap_games_for_kids_sketch/ui/sketch_widgets.dart';
 
@@ -58,11 +58,26 @@ void main() {
     expect(find.byType(IntroScreen), findsOneWidget);
   }
 
-  testWidgets('hub lists all 32 games with real free-play counts', (tester) async {
+  testWidgets('hub tabs split the 72 games into tap, drag and others', (tester) async {
     await pumpApp(tester);
     expect(find.text('Tap & Drag Games'), findsOneWidget);
-    expect(registry.all, hasLength(32));
     expect(dots(3), findsWidgets);
+
+    int count(GameCategory c) => registry.all.where((g) => g.category == c).length;
+    expect(registry.all, hasLength(72));
+    expect(count(GameCategory.tap), 30);
+    expect(count(GameCategory.drag), 26);
+    expect(count(GameCategory.others), 16, reason: '15 learning games plus the tap-and-drag Clean My Room');
+
+    // Opens on the Tap tab.
+    expect(find.text('Pond Fish Catch'), findsOneWidget);
+    expect(find.text('Shape Finder'), findsNothing);
+
+    await tester.tap(find.text('Others'));
+    await settle(tester);
+    expect(find.text('Clean My Room'), findsOneWidget);
+    expect(find.text('Shape Finder'), findsOneWidget);
+    expect(find.text('Pond Fish Catch'), findsNothing);
   });
 
   testWidgets('a free round plays to the results and counts once', (tester) async {

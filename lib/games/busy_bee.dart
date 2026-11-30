@@ -230,12 +230,12 @@ final busyBeeGame = GameDefinition(
   instructions: (l) => l.gameBusyBeeHowTo,
   interactionType: Interaction.tap,
   accent: Ink.yellow,
-  scoreConfig: const ScoreConfig(base: 3, bonus: 6),
+  scoreConfig: const ScoreConfig(base: 3),
   assetManifest: const ['bee', 'bud', 'flower', 'sun'],
   create: BusyBeeScene.new,
   thumbnail: (c, s) {
     Thumb.paper(c, s);
-    Thumb.put(c, s, 0.3, 0.7, (c) => Nature.flower(c, Ink.pink, r: 20));
+    Thumb.put(c, s, 0.3, 0.7, (c) => Nature.flower(c, Ink.pink));
     Thumb.put(c, s, 0.7, 0.75, (c) => Nature.bud(c, Ink.purple));
     Thumb.put(c, s, 0.62, 0.38, (c) {
       Critters.beeWings(c, 1);

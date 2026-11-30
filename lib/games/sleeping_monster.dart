@@ -203,7 +203,7 @@ class SleepingMonsterScene extends GameScene {
     shooed++;
     score(b.golden ? cfg.bonus : cfg.base, b.id, b.pos);
     ctx.onSfx(b.golden ? Sfx.bonus : Sfx.whoosh);
-    fx.burst(b.pos, colors: [b.golden ? Ink.yellow : _babyColors[b.color], Ink.white], count: 8);
+    fx.burst(b.pos, colors: [b.golden ? Ink.yellow : _babyColors[b.color], Ink.white]);
     final color = b.color, kind = b.kind, golden = b.golden, size = _size;
     // Long enough to leave the screen from anywhere.
     fly(
@@ -397,15 +397,14 @@ final sleepingMonsterGame = GameDefinition(
   instructions: (l) => l.gameSleepingMonsterHowTo,
   interactionType: Interaction.drag,
   accent: Ink.purple,
-  scoreConfig: const ScoreConfig(base: 2, bonus: 6),
   assetManifest: const ['monster', 'baby-monster', 'nightcap', 'blanket'],
   create: SleepingMonsterScene.new,
   thumbnail: (c, s) {
     Thumb.scene(c, s, _dusk);
     Thumb.put(c, s, 0.5, 0.92, (c) => Pen.shape(c, Pen.oval(Offset.zero, 110, 26), fill: Ink.tint(Ink.coral, 0.7)));
-    Thumb.put(c, s, 0.5, 0.56, (c) => Critters.monster(c), scale: 0.5);
+    Thumb.put(c, s, 0.5, 0.56, Critters.monster, scale: 0.5);
     Thumb.put(c, s, 0.13, 0.3, (c) => Critters.babyMonster(c, Ink.mint), rotation: 0.2, scale: 0.75);
     Thumb.put(c, s, 0.87, 0.72, (c) => Critters.babyMonster(c, Ink.orange, kind: 1), rotation: -0.2, scale: 0.75);
-    Thumb.put(c, s, 0.84, 0.22, (c) => Pen.text(c, 'Zz', Offset.zero, size: 18));
+    Thumb.put(c, s, 0.84, 0.22, (c) => Pen.text(c, 'Zz', Offset.zero));
   },
 );

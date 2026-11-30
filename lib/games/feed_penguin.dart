@@ -100,7 +100,7 @@ class FeedPenguinScene extends GameScene {
   @override
   void paintBackground(Canvas c) {
     c.drawRect(GameScene.worldRect, Pen.fillPaint(Ink.tint(Ink.sky, 0.4)));
-    Paper.gridOverlay(c, GameScene.worldRect, alpha: 0.3, cell: 20);
+    Paper.gridOverlay(c, GameScene.worldRect, alpha: 0.3);
     for (final (o, w) in [(const Offset(80, 90), 90.0), (const Offset(290, 150), 70.0)]) {
       c.save();
       c.translate(o.dx, o.dy);
@@ -193,7 +193,7 @@ final feedPenguinGame = GameDefinition(
   instructions: (l) => l.gameFeedPenguinHowTo,
   interactionType: Interaction.drag,
   accent: Ink.blue,
-  scoreConfig: const ScoreConfig(base: 2, bonus: 8),
+  scoreConfig: const ScoreConfig(bonus: 8),
   assetManifest: const ['penguin', 'fish', 'bucket', 'ice'],
   create: FeedPenguinScene.new,
   thumbnail: (c, s) {

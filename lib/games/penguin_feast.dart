@@ -200,7 +200,7 @@ class PenguinFeastScene extends GameScene {
 
   @override
   void paintProgressIcon(Canvas c, Size s) =>
-      sprite(c, 'penguin-happy', s.center(Offset.zero), (c) => Critters.penguin(c), scale: s.width / 78);
+      sprite(c, 'penguin-happy', s.center(Offset.zero), Critters.penguin, scale: s.width / 78);
 }
 
 final penguinFeastGame = GameDefinition(
@@ -221,7 +221,7 @@ final penguinFeastGame = GameDefinition(
       0.75,
       (c) => waterBody(c, Path()..addRect(const Rect.fromLTRB(-200, -10, 200, 60)), color: Ink.tint(Ink.blue, 0.7)),
     );
-    Thumb.put(c, s, 0.25, 0.58, (c) => Critters.penguin(c), scale: 0.95);
+    Thumb.put(c, s, 0.25, 0.58, Critters.penguin, scale: 0.95);
     Thumb.put(c, s, 0.68, 0.32, (c) => Critters.fish(c, Ink.orange, seed: 4), rotation: -0.5);
   },
 );

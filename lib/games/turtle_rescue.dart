@@ -37,7 +37,7 @@ class TurtleScene extends GameScene {
   }
 
   void _spawn() {
-    final area = const Rect.fromLTRB(50, 330, 310, 520);
+    const area = Rect.fromLTRB(50, 330, 310, 520);
     final p = freeSpot(area, turtles.where((t) => t.state == _T.waiting).map((t) => t.pos), 90);
     turtles.add(
       _Turtle(newId('turtle'), p, (rng.nextBool() ? 1 : -1) * rand(14, 24) * ctx.speed, rng.nextInt(_shells.length)),

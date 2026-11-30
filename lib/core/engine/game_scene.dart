@@ -2,9 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/painting.dart';
 
+import '../audio/audio_manager.dart';
 import '../sketch/ink.dart';
 import '../sketch/pen.dart';
-import 'audio_manager.dart';
 
 /// What a scene may ask of the session: scoring, sounds and settings.
 class GameContext {
@@ -181,7 +181,7 @@ class Flight {
     if (trail && e > 0.05 && e < 0.95) {
       // Pencil motion lines behind the object.
       final back = at(math.max(0, e - 0.12));
-      final dir = (p - back);
+      final dir = p - back;
       if (dir.distance > 4) {
         final n = Offset(-dir.dy, dir.dx) / dir.distance;
         final paint = Pen.inkPaint(Ink.navy.withValues(alpha: 0.35), 1.6);
@@ -341,7 +341,7 @@ class Fx {
         case _P.sparkle:
           Pen.twinkle(c, p.pos, p.size * (1.2 - k * 0.5), p.color.withValues(alpha: alpha));
         case _P.plus:
-          Pen.plus(c, p.pos, p.size * 0.9, p.color.withValues(alpha: alpha), width: 2);
+          Pen.plus(c, p.pos, p.size * 0.9, p.color.withValues(alpha: alpha));
         case _P.confetti:
           c.save();
           c.translate(p.pos.dx, p.pos.dy);
@@ -367,7 +367,7 @@ class Fx {
                   color: Ink.navy,
                   fontSize: 22,
                   fontWeight: FontWeight.w900,
-                  shadows: [Shadow(color: Ink.white, blurRadius: 0, offset: Offset(1.5, 1.5))],
+                  shadows: [Shadow(color: Ink.white, offset: Offset(1.5, 1.5))],
                 ),
               ),
               textAlign: TextAlign.center,

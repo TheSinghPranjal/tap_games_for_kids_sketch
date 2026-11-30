@@ -137,7 +137,7 @@ class WakeOwlsScene extends GameScene {
     }
     c.save();
     c.translate(180, 140);
-    Nature.bush(c, 220, color: Ink.mint, seed: 4);
+    Nature.bush(c, 220, seed: 4);
     c.restore();
   }
 
@@ -188,7 +188,7 @@ class WakeOwlsScene extends GameScene {
     c,
     'owl-0-true',
     s.center(const Offset(0, 2)),
-    (c) => Critters.owl(c, _owlColors[0], awake: true, seed: 1),
+    (c) => Critters.owl(c, _owlColors[0], awake: true),
     scale: s.width / 62,
   );
 }

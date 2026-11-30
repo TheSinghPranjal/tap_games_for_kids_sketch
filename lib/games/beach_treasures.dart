@@ -123,16 +123,9 @@ class BeachScene extends GameScene {
       ctx.onSfx(golden ? Sfx.bonus : Sfx.collect);
       fx.burst(t.pos, colors: golden ? const [Ink.gold, Ink.yellow] : const [Ink.yellow, Ink.coral, Ink.white]);
       final kind = t.kind, color = t.color;
-      fly(
-        t.pos,
-        chestAt + const Offset(0, -16),
-        0.8,
-        (c, at, k) {
-          _drawTreasure(c, kind, color, at, scale: 1.1 - k * 0.5, rotation: k * 4);
-        },
-        arc: -80,
-        onArrive: () => _lid = 0,
-      );
+      fly(t.pos, chestAt + const Offset(0, -16), 0.8, (c, at, k) {
+        _drawTreasure(c, kind, color, at, scale: 1.1 - k * 0.5, rotation: k * 4);
+      }, onArrive: () => _lid = 0);
       return;
     }
     for (final c in crabs) {
@@ -154,13 +147,13 @@ class BeachScene extends GameScene {
       ..quadraticBezierTo(90, 118, -4, 150)
       ..close();
     groundBand(c, const Rect.fromLTRB(0, 130, 360, 620), Ink.sand, seed: 6, wobble: 4);
-    waterBody(c, sea, color: Ink.sky, seed: 3);
+    waterBody(c, sea, seed: 3);
     final foam = Path()
       ..moveTo(-4, 152)
       ..quadraticBezierTo(90, 122, 180, 146)
       ..quadraticBezierTo(270, 170, 364, 144);
     Pen.stroke(c, foam, ink: Ink.white, width: 5, seed: 4);
-    Pen.stroke(c, foam, ink: Ink.navy, width: 1.6, seed: 6);
+    Pen.stroke(c, foam, width: 1.6, seed: 6);
     final dots = Random(4);
     for (var i = 0; i < 70; i++) {
       Pen.dot(c, Offset(dots.nextDouble() * 360, 170 + dots.nextDouble() * 450), 1.2, Ink.brown.withValues(alpha: 0.4));

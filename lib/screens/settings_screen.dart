@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart' hide Ink;
 
-import '../app_scope.dart';
-import '../core/engine/app_settings.dart';
+import '../app/app_scope.dart';
+import '../core/settings/app_settings.dart';
 import '../core/sketch/ink.dart';
 import '../l10n/l10n.dart';
 import '../ui/sketch_widgets.dart';
@@ -393,7 +393,6 @@ class _ChoiceGroup<T> extends StatelessWidget {
                       child: SketchButton(
                         fill: option == value ? p.selected : p.surfaceWarm,
                         seed: i + j + 3,
-                        radius: 18,
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                         onTap: () => onChanged(option),
                         child: Row(

@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart' hide Ink;
 
-import '../app_scope.dart';
+import '../app/app_scope.dart';
 import '../core/rewards/reward_models.dart';
 import '../core/sketch/ink.dart';
 import '../core/sketch/pen.dart';
@@ -236,7 +236,7 @@ class _StepPage extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                FreePlayDots(remaining: RewardRules.freePlaysPerDay, size: 40),
+                const FreePlayDots(remaining: RewardRules.freePlaysPerDay, size: 40),
                 const SizedBox(height: 22),
                 Row(
                   mainAxisSize: MainAxisSize.min,

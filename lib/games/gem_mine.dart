@@ -260,7 +260,7 @@ class GemMineScene extends GameScene {
 
   @override
   void paintProgressIcon(Canvas c, Size s) =>
-      sprite(c, 'mine-gem-1', s.center(Offset.zero), (c) => Props.gem(c, 18, color: Ink.blue), scale: s.width / 44);
+      sprite(c, 'mine-gem-1', s.center(Offset.zero), (c) => Props.gem(c, 18), scale: s.width / 44);
 }
 
 final gemMineGame = GameDefinition(
@@ -277,7 +277,7 @@ final gemMineGame = GameDefinition(
     Thumb.scene(c, s, _rock);
     Thumb.put(c, s, 0.25, 0.6, (c) => Props.crate(c, 60, damage: 0.5));
     Thumb.put(c, s, 0.55, 0.62, (c) => Props.gemBox(c, Ink.coral, 50));
-    Thumb.put(c, s, 0.8, 0.38, (c) => Props.gem(c, 18, color: Ink.blue), scale: 1.2);
-    Thumb.put(c, s, 0.4, 0.3, (c) => Props.hammer(c), rotation: -0.6, scale: 0.9);
+    Thumb.put(c, s, 0.8, 0.38, (c) => Props.gem(c, 18), scale: 1.2);
+    Thumb.put(c, s, 0.4, 0.3, Props.hammer, rotation: -0.6, scale: 0.9);
   },
 );

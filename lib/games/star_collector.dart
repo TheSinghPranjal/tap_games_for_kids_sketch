@@ -162,7 +162,7 @@ class StarCollectorScene extends GameScene {
       c,
       'star-basket',
       basketAt,
-      (c) => Props.basket(c, w: 80, h: 46, color: Ink.purple),
+      (c) => Props.basket(c, w: 80, color: Ink.purple),
       sx: sx,
       sy: sy,
     );
@@ -182,7 +182,6 @@ final starCollectorGame = GameDefinition(
   instructions: (l) => l.gameStarCollectorHowTo,
   interactionType: Interaction.tap,
   accent: Ink.purple,
-  scoreConfig: const ScoreConfig(base: 2, bonus: 6),
   assetManifest: const ['star', 'star-gold', 'moon', 'cloud', 'basket'],
   create: StarCollectorScene.new,
   thumbnail: (c, s) {

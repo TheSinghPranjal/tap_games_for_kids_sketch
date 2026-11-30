@@ -11,9 +11,12 @@ export 'dart:math' show Random;
 export 'package:flutter/painting.dart';
 
 export '../art/critters.dart';
+export '../art/farm.dart';
+export '../art/learning.dart';
 export '../art/nature.dart';
 export '../art/objects.dart';
-export '../core/engine/audio_manager.dart' show Sfx;
+export '../art/things.dart';
+export '../core/audio/audio_manager.dart' show Sfx;
 export '../core/engine/game_definition.dart';
 export '../core/engine/game_scene.dart';
 export '../core/sketch/ink.dart';
@@ -105,7 +108,7 @@ void groundBand(Canvas c, Rect r, Color color, {int seed = 1, double wobble = 8}
     ..lineTo(r.right, r.bottom + 4)
     ..lineTo(r.left, r.bottom + 4)
     ..close();
-  Pen.shape(c, p, fill: color, seed: seed, hatchGap: 5, width: 2.2);
+  Pen.shape(c, p, fill: color, seed: seed, hatchGap: 5);
 }
 
 /// Water body with hand-drawn ripple strokes.

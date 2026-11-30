@@ -3,7 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart' hide Ink;
 
-import '../app_scope.dart';
+import '../app/app_scope.dart';
 import '../art/nature.dart';
 import '../art/objects.dart';
 import '../core/engine/game_definition.dart';
@@ -15,7 +15,8 @@ import '../ui/sketch_widgets.dart';
 import 'intro_screen.dart';
 import 'settings_screen.dart';
 
-enum HubFilter { all, tap, drag, favorites }
+/// Hub tabs: one per [GameCategory], plus the player's favourites.
+enum HubFilter { tap, drag, others, favorites }
 
 class HubScreen extends StatefulWidget {
   const HubScreen({super.key});
@@ -25,7 +26,7 @@ class HubScreen extends StatefulWidget {
 }
 
 class _HubScreenState extends State<HubScreen> with WidgetsBindingObserver {
-  HubFilter _filter = HubFilter.all;
+  HubFilter _filter = HubFilter.tap;
   Timer? _dayTimer;
 
   @override
@@ -63,9 +64,9 @@ class _HubScreenState extends State<HubScreen> with WidgetsBindingObserver {
               builder: (context, _) {
                 final games = scope.registry.all.where((g) {
                   return switch (_filter) {
-                    HubFilter.all => true,
-                    HubFilter.tap => g.interactionType.isTap,
-                    HubFilter.drag => g.interactionType.isDrag,
+                    HubFilter.tap => g.category == GameCategory.tap,
+                    HubFilter.drag => g.category == GameCategory.drag,
+                    HubFilter.others => g.category == GameCategory.others,
                     HubFilter.favorites => scope.settings.favorites.contains(g.gameId),
                   };
                 }).toList();
@@ -79,7 +80,7 @@ class _HubScreenState extends State<HubScreen> with WidgetsBindingObserver {
                       sliver: SliverLayoutBuilder(
                         builder: (context, c) {
                           final cols = c.crossAxisExtent > 640 ? 3 : 2;
-                          final items = games.isEmpty ? 1 : games.length + (_filter == HubFilter.drag ? 1 : 0);
+                          final items = games.isEmpty ? 1 : games.length;
                           // The card thumbnail is 3:2 and grows with the column, so the row
                           // height must grow with it, plus the text block measured below it.
                           const spacing = 12.0;
@@ -157,7 +158,7 @@ class _HubScreenState extends State<HubScreen> with WidgetsBindingObserver {
                   }
                   for (final a in [2.2, 2.6, 0.7]) {
                     final d = Offset(cos(a), sin(a));
-                    Pen.line(c, d * 34, d * 41, ink: Ink.gold, width: 2.2);
+                    Pen.line(c, d * 34, d * 41, ink: Ink.gold);
                   }
                 }),
               ),
@@ -223,25 +224,26 @@ class _HubScreenState extends State<HubScreen> with WidgetsBindingObserver {
     final l = context.l10n;
     final p = context.palette;
     final labels = {
-      HubFilter.all: l.filterAll,
       HubFilter.tap: l.filterTap,
       HubFilter.drag: l.filterDrag,
+      HubFilter.others: l.filterOthers,
       HubFilter.favorites: l.filterFavorites,
     };
     // Each chip keeps its own crayon colour; the selected one is filled in fully.
     const tints = {
-      HubFilter.all: Ink.pink,
       HubFilter.tap: Ink.sky,
       HubFilter.drag: Ink.mint,
+      HubFilter.others: Ink.yellow,
       HubFilter.favorites: Ink.coral,
     };
-    const flex = {HubFilter.all: 10, HubFilter.tap: 6, HubFilter.drag: 6, HubFilter.favorites: 10};
+    // Favourites is a heart-only tab so the three category tabs get the room.
+    const flex = {HubFilter.tap: 7, HubFilter.drag: 7, HubFilter.others: 8, HubFilter.favorites: 4};
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
       child: Row(
         children: [
           for (final f in HubFilter.values) ...[
-            if (f != HubFilter.all) const SizedBox(width: 8),
+            if (f != HubFilter.tap) const SizedBox(width: 8),
             Expanded(
               flex: flex[f]!,
               child: SketchButton(
@@ -254,23 +256,22 @@ class _HubScreenState extends State<HubScreen> with WidgetsBindingObserver {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    if (f == HubFilter.favorites) ...[
-                      const DoodleIcon(Doodle.heartFilled, size: 20),
-                      const SizedBox(width: 6),
-                    ],
-                    AnimatedDefaultTextStyle(
-                      duration: const Duration(milliseconds: 200),
-                      // Built on the theme's text style so the font is kept (this
-                      // context sits above the Scaffold's DefaultTextStyle).
-                      style: Theme.of(context).textTheme.bodyMedium!
-                          .merge(Txt.body)
-                          .copyWith(
-                            fontSize: 17,
-                            fontWeight: _filter == f ? FontWeight.w900 : FontWeight.w700,
-                            color: _filter == f ? p.ink : p.inkSoft,
-                          ),
-                      child: Text(labels[f]!),
-                    ),
+                    if (f == HubFilter.favorites)
+                      const DoodleIcon(Doodle.heartFilled, size: 22)
+                    else
+                      AnimatedDefaultTextStyle(
+                        duration: const Duration(milliseconds: 200),
+                        // Built on the theme's text style so the font is kept (this
+                        // context sits above the Scaffold's DefaultTextStyle).
+                        style: Theme.of(context).textTheme.bodyMedium!
+                            .merge(Txt.body)
+                            .copyWith(
+                              fontSize: 17,
+                              fontWeight: _filter == f ? FontWeight.w900 : FontWeight.w700,
+                              color: _filter == f ? p.ink : p.inkSoft,
+                            ),
+                        child: Text(labels[f]!),
+                      ),
                   ],
                 ),
               ),
@@ -361,7 +362,7 @@ class _GameCard extends StatelessWidget {
                             c.clipPath(frame);
                             def.thumbnail(c, s);
                             c.restore();
-                            Pen.stroke(c, frame, width: 2.2, seed: def.gameId.length + 2, amp: 0.6);
+                            Pen.stroke(c, frame, seed: def.gameId.length + 2, amp: 0.6);
                           }),
                         ),
                       );
@@ -511,7 +512,7 @@ class _ComingSoonCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = filter == HubFilter.favorites ? context.l10n.favoritesEmpty : context.l10n.moreDragGamesSoon;
+    final text = filter == HubFilter.favorites ? context.l10n.favoritesEmpty : context.l10n.moreGamesSoon;
     return SketchBox(
       fill: context.palette.surfaceWarm,
       seed: 12,

@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 
-import 'core/engine/app_settings.dart';
-import 'core/engine/audio_manager.dart';
-import 'core/engine/game_definition.dart';
-import 'core/rewards/reward_service.dart';
+import '../core/audio/audio_manager.dart';
+import '../core/engine/game_definition.dart';
+import '../core/rewards/reward_service.dart';
+import '../core/settings/app_settings.dart';
 
 /// Provides the shared services to every screen.
 class AppScope extends InheritedWidget {

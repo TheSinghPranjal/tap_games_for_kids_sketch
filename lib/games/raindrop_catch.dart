@@ -97,7 +97,7 @@ class RaindropScene extends GameScene {
     for (final o in _clouds) {
       c.save();
       c.translate(o.dx, o.dy);
-      Nature.cloud(c, 120, fill: Ink.white, hatch: Ink.sky, seed: o.dx.round());
+      Nature.cloud(c, 120, hatch: Ink.sky, seed: o.dx.round());
       c.restore();
     }
     groundBand(c, const Rect.fromLTRB(0, 580, 360, 620), Ink.mint, seed: 2);
@@ -154,7 +154,13 @@ class RaindropScene extends GameScene {
           seed: i,
         );
       }
-      c.drawArc(Rect.fromLTWH(-jarW / 2 + 8, -jarH / 2 + 12, 20, 60), 2.6, 1.0, false, Pen.inkPaint(Ink.white, 4));
+      c.drawArc(
+        const Rect.fromLTWH(-jarW / 2 + 8, -jarH / 2 + 12, 20, 60),
+        2.6,
+        1.0,
+        false,
+        Pen.inkPaint(Ink.white, 4),
+      );
     });
     final drinking = _drinking > 0;
     final hop = drinking ? bump((_drinking * 2) % 1) * 6 : 0.0;
@@ -202,7 +208,7 @@ final raindropGame = GameDefinition(
   instructions: (l) => l.gameRaindropHowTo,
   interactionType: Interaction.tap,
   accent: Ink.blue,
-  scoreConfig: const ScoreConfig(base: 2, bonus: 5),
+  scoreConfig: const ScoreConfig(bonus: 5),
   assetManifest: const ['raindrop', 'cloud', 'rainbow', 'jar', 'kid'],
   create: RaindropScene.new,
   thumbnail: (c, s) {

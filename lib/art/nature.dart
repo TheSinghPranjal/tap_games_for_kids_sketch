@@ -53,7 +53,7 @@ class Nature {
       ink: Ink.orange,
       seed: 4,
     );
-    if (face) Pen.face(c, const Offset(0, 2), r * 1.1, ink: Ink.pencil);
+    if (face) Pen.face(c, const Offset(0, 2), r * 1.1);
   }
 
   static void moon(Canvas c, double r) {
@@ -62,7 +62,7 @@ class Nature {
       Pen.circle(Offset.zero, r),
       Pen.circle(Offset(r * 0.55, -r * 0.25), r * 0.85),
     );
-    Pen.shape(c, p, fill: Ink.yellow, solid: true, hatch: Ink.gold, ink: Ink.navy, seed: 5);
+    Pen.shape(c, p, fill: Ink.yellow, solid: true, hatch: Ink.gold, seed: 5);
   }
 
   static void flower(Canvas c, Color color, {double r = 20, int petals = 5, bool face = true, int seed = 1}) {
@@ -252,7 +252,6 @@ class Nature {
     Pen.stroke(
       c,
       Path()..addArc(Rect.fromCircle(center: Offset.zero, radius: r + 4.5), math.pi, math.pi),
-      ink: Ink.navy,
       width: 1.6,
       seed: 9,
     );
@@ -284,7 +283,7 @@ class Nature {
       hatch: Ink.shade(color, 0.15),
       seed: seed,
     );
-    if (face) Pen.face(c, Offset(0, r * 0.08), r * 0.8, blush: true);
+    if (face) Pen.face(c, Offset(0, r * 0.08), r * 0.8);
   }
 
   /// Round smiling planet with craters.

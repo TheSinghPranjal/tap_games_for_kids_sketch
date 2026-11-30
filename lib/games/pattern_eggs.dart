@@ -115,7 +115,6 @@ class PatternEggScene extends GameScene {
           slot,
           0.6,
           (cv, pos, t) => _drawEgg(cv, pos, look, 1 - t * 0.3),
-          arc: -80,
           trail: false,
           onArrive: () {
             fx.confetti(slot);
@@ -230,7 +229,7 @@ class PatternEggScene extends GameScene {
       final pulse = 1 + wave(time, 4) * 0.05;
       sprite(c, 'pattern-q', q, (c) {
         final ring = Pen.oval(Offset.zero, 21, 27);
-        Pen.shape(c, ring, fill: Ink.blushPink, solid: true, seed: 2, width: 2.2);
+        Pen.shape(c, ring, fill: Ink.blushPink, solid: true, seed: 2);
         Pen.text(c, '?', const Offset(0, 1), size: 28, color: Ink.coral);
       }, scale: pulse);
     } else if (flights.isEmpty) {
@@ -257,7 +256,7 @@ final patternEggGame = GameDefinition(
   instructions: (l) => l.gamePatternEggsHowTo,
   interactionType: Interaction.tap,
   accent: Ink.yellow,
-  scoreConfig: const ScoreConfig(base: 3, bonus: 6),
+  scoreConfig: const ScoreConfig(base: 3),
   assetManifest: const ['pattern-egg', 'nest'],
   create: PatternEggScene.new,
   thumbnail: (c, s) {

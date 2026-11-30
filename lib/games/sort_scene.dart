@@ -176,6 +176,21 @@ abstract class SortScene extends GameScene {
     );
   }
 
+  /// Draws bin [b] with the shared glow (when it is the right one for the
+  /// held item) and the squash bounce after a drop. [draw] paints the bin
+  /// around the origin; it is cached under [key].
+  void paintBin(Canvas c, int b, List<double> bounce, int? glow, String key, void Function(Canvas c) draw) {
+    final r = binRect(b);
+    if (glow == b) {
+      c.drawRRect(
+        RRect.fromRectAndRadius(r.inflate(10), const Radius.circular(18)),
+        Pen.fillPaint(Ink.yellow.withValues(alpha: 0.35)),
+      );
+    }
+    final (sx, sy) = squash(bounce[b], 0.12);
+    sprite(c, key, r.center, draw, sx: sx, sy: sy);
+  }
+
   void _paintItem(Canvas c, Offset at, int kind, double scale) =>
       sprite(c, '$runtimeType-item-$kind', at, (c) => drawItem(c, kind), scale: scale);
 

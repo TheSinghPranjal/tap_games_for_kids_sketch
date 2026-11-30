@@ -212,13 +212,8 @@ class FlowerBasketScene extends GameScene {
   String get progressText => tr.progFlowers(collected);
 
   @override
-  void paintProgressIcon(Canvas c, Size s) => sprite(
-    c,
-    'bloom-0',
-    s.center(Offset.zero),
-    (c) => Nature.flower(c, _petals[0], r: 22, seed: 1),
-    scale: s.width / 52,
-  );
+  void paintProgressIcon(Canvas c, Size s) =>
+      sprite(c, 'bloom-0', s.center(Offset.zero), (c) => Nature.flower(c, _petals[0], r: 22), scale: s.width / 52);
 }
 
 final flowerBasketGame = GameDefinition(
@@ -234,7 +229,7 @@ final flowerBasketGame = GameDefinition(
     Thumb.paper(c, s);
     Thumb.put(c, s, 0.5, 1.0, (c) => groundBand(c, const Rect.fromLTRB(-200, -26, 200, 10), Ink.mint));
     Thumb.put(c, s, 0.25, 0.85, (c) => Nature.stem(c, 50, leaves: false));
-    Thumb.put(c, s, 0.25, 0.35, (c) => Nature.flower(c, Ink.pink, r: 20));
+    Thumb.put(c, s, 0.25, 0.35, (c) => Nature.flower(c, Ink.pink));
     Thumb.put(c, s, 0.5, 0.85, (c) => Nature.stem(c, 40, leaves: false));
     Thumb.put(c, s, 0.5, 0.45, (c) => Nature.bud(c, Ink.purple));
     Thumb.put(c, s, 0.8, 0.72, (c) => Props.basket(c, w: 54, h: 32));

@@ -169,7 +169,7 @@ final fruitMarketGame = GameDefinition(
   instructions: (l) => l.gameFruitMarketHowTo,
   interactionType: Interaction.drag,
   accent: Ink.mint,
-  scoreConfig: const ScoreConfig(base: 2, bonus: 8),
+  scoreConfig: const ScoreConfig(bonus: 8),
   assetManifest: const ['apple', 'banana', 'orange', 'crate', 'awning'],
   create: FruitMarketScene.new,
   thumbnail: (c, s) {

@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart' hide Ink;
 
-import '../app_scope.dart';
+import '../app/app_scope.dart';
 import '../art/objects.dart';
 import '../core/sketch/ink.dart';
 import '../core/sketch/paper.dart';
@@ -244,7 +244,7 @@ class _DoodlePainter extends CustomPainter {
     SpriteCache.draw(canvas, 'icon-${kind.name}-${size.width}-${color.toARGB32()}', (c) {
       final s = size.width / 24;
       c.scale(s);
-      final w = 2.6;
+      const w = 2.6;
       switch (kind) {
         case Doodle.forward:
           Pen.stroke(
@@ -270,7 +270,6 @@ class _DoodlePainter extends CustomPainter {
               ..lineTo(20, 3)
               ..lineTo(20, 15),
             ink: color,
-            width: 2.2,
           );
           Pen.shape(
             c,
@@ -410,7 +409,6 @@ class _DoodlePainter extends CustomPainter {
             solid: true,
             hatch: Ink.shade(Ink.coral, 0.2),
             ink: color,
-            width: 2.2,
           );
         case Doodle.soundOn || Doodle.soundOff:
           Pen.shape(
@@ -450,7 +448,6 @@ class _DoodlePainter extends CustomPainter {
             ]),
             fill: Ink.sky,
             ink: color,
-            width: 2.2,
           );
         case Doodle.star:
           Pen.shape(
@@ -656,7 +653,7 @@ class _ProgressPainter extends CustomPainter {
     SpriteCache.draw(
       canvas,
       'progress-outline-${size.width}-${size.height}-${ink.toARGB32()}',
-      (c) => Pen.stroke(c, outline, ink: ink, width: 2.2, seed: 6, amp: 0.6),
+      (c) => Pen.stroke(c, outline, ink: ink, seed: 6, amp: 0.6),
     );
   }
 
@@ -710,7 +707,6 @@ class _FnPainter extends CustomPainter {
 Future<T?> showSketchDialog<T>(BuildContext context, {required Widget Function(BuildContext) builder}) {
   return showGeneralDialog<T>(
     context: context,
-    barrierDismissible: false,
     barrierColor: context.palette.barrier,
     transitionDuration: const Duration(milliseconds: 260),
     pageBuilder: (ctx, _, _) => SafeArea(

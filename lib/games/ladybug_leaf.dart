@@ -151,7 +151,7 @@ class LadybugScene extends GameScene {
 
   @override
   void paintProgressIcon(Canvas c, Size s) =>
-      sprite(c, 'ladybug-false-0', s.center(const Offset(0, 2)), (c) => Critters.ladybug(c), scale: s.width / 40);
+      sprite(c, 'ladybug-false-0', s.center(const Offset(0, 2)), Critters.ladybug, scale: s.width / 40);
 }
 
 final ladybugGame = GameDefinition(
@@ -166,7 +166,7 @@ final ladybugGame = GameDefinition(
   thumbnail: (c, s) {
     Thumb.paper(c, s);
     Thumb.put(c, s, 0.05, 0.9, (c) => Nature.leaf(c, 150, width: 0.3), rotation: -0.4);
-    Thumb.put(c, s, 0.42, 0.62, (c) => Critters.ladybug(c), rotation: 1.1);
+    Thumb.put(c, s, 0.42, 0.62, Critters.ladybug, rotation: 1.1);
     Thumb.put(c, s, 0.76, 0.3, (c) => Critters.ladybug(c, golden: true, open: 0.8));
   },
 );

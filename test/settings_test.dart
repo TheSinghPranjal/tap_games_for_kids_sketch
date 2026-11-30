@@ -5,14 +5,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:tap_games_for_kids_sketch/core/engine/app_settings.dart';
-import 'package:tap_games_for_kids_sketch/core/engine/audio_manager.dart';
+import 'package:tap_games_for_kids_sketch/app/app.dart';
+import 'package:tap_games_for_kids_sketch/core/audio/audio_manager.dart';
 import 'package:tap_games_for_kids_sketch/core/engine/game_definition.dart';
 import 'package:tap_games_for_kids_sketch/core/rewards/reward_service.dart';
 import 'package:tap_games_for_kids_sketch/core/rewards/reward_store.dart';
+import 'package:tap_games_for_kids_sketch/core/settings/app_settings.dart';
+import 'package:tap_games_for_kids_sketch/core/settings/settings_store.dart';
 import 'package:tap_games_for_kids_sketch/games/catalog.dart';
 import 'package:tap_games_for_kids_sketch/l10n/l10n.dart';
-import 'package:tap_games_for_kids_sketch/main.dart';
 import 'package:tap_games_for_kids_sketch/screens/how_to_play_screen.dart';
 import 'package:tap_games_for_kids_sketch/screens/hub_screen.dart';
 import 'package:tap_games_for_kids_sketch/screens/settings_screen.dart';
@@ -56,6 +57,28 @@ void main() {
       final s = AppSettings();
       await s.load();
       expect(s.themeMode, ThemeMode.system);
+    });
+
+    test('reads and writes only through its SettingsStore', () async {
+      final store = MemorySettingsStore({'settings.language': 'hi', 'settings.favorites': <String>['pond_fish']});
+      final s = AppSettings(store: store);
+      await s.load();
+      expect(s.languageCode, 'hi');
+      expect(s.favorites, {'pond_fish'});
+
+      s
+        ..setMusicOn(false)
+        ..toggleFavorite('basketball');
+      await pumpEventQueue();
+      expect(store.values['settings.music'], false);
+      expect(store.values['settings.favorites'], unorderedEquals(['pond_fish', 'basketball']));
+    });
+
+    test('changes made before load are not written to storage', () async {
+      final store = MemorySettingsStore();
+      AppSettings(store: store).setMuted(true);
+      await pumpEventQueue();
+      expect(store.values, isEmpty);
     });
   });
 

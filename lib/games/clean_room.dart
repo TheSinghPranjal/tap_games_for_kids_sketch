@@ -301,7 +301,7 @@ class CleanRoomScene extends GameScene {
     // Toy box.
     final box = _zones[_Home.toyBox]!;
     Pen.shape(c, Pen.rrect(box, 6), fill: Ink.blue, seed: 9);
-    Pen.text(c, tr.gameToyBox, box.center + const Offset(0, 10), size: 18, color: Ink.white, maxWidth: box.width - 8);
+    Pen.text(c, tr.gameToyBox, box.center + const Offset(0, 10), color: Ink.white, maxWidth: box.width - 8);
     // Laundry basket.
     final lb = _zones[_Home.laundry]!;
     Pen.shape(
@@ -335,7 +335,7 @@ class CleanRoomScene extends GameScene {
       });
     }
     // Cleanliness meter.
-    final meter = const Rect.fromLTWH(96, 58, 168, 16);
+    const meter = Rect.fromLTWH(96, 58, 168, 16);
     c.drawRRect(RRect.fromRectAndRadius(meter, const Radius.circular(8)), Pen.fillPaint(Ink.white));
     c.drawRRect(
       RRect.fromRectAndRadius(
@@ -426,7 +426,7 @@ final cleanRoomGame = GameDefinition(
       1.05,
       (c) => Pen.shape(c, Pen.rrect(const Rect.fromLTWH(-200, -40, 400, 50), 2), fill: Ink.sand),
     );
-    Thumb.put(c, s, 0.22, 0.6, (c) => Props.teddy(c));
+    Thumb.put(c, s, 0.22, 0.6, Props.teddy);
     Thumb.put(c, s, 0.5, 0.72, (c) => Props.sock(c, Ink.pink), rotation: 0.4);
     Thumb.put(c, s, 0.8, 0.55, (c) => Props.book(c, Ink.blue), rotation: -0.3);
   },

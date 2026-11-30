@@ -3,9 +3,9 @@ import 'dart:math';
 
 import 'package:flutter/material.dart' hide Ink;
 
-import '../app_scope.dart';
+import '../app/app_scope.dart';
 import '../art/objects.dart';
-import '../core/engine/audio_manager.dart';
+import '../core/audio/audio_manager.dart';
 import '../core/engine/game_canvas.dart';
 import '../core/engine/game_definition.dart';
 import '../core/engine/game_session.dart';
@@ -406,7 +406,7 @@ class _ResultsCard extends StatelessWidget {
             children: [
               Expanded(
                 child: SketchButton(
-                  fill: p.tint(Ink.sky, 0.45),
+                  fill: p.tint(Ink.sky),
                   radius: 24,
                   onTap: () => Navigator.of(context).pop(),
                   child: Row(
@@ -422,7 +422,7 @@ class _ResultsCard extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: SketchButton(
-                  fill: p.tint(Ink.pink, 0.45),
+                  fill: p.tint(Ink.pink),
                   radius: 24,
                   onTap: eligibility == StartEligibility.free || eligibility == StartEligibility.needsGem
                       ? () => Navigator.of(

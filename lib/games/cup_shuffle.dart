@@ -262,7 +262,7 @@ final cupShuffleGame = GameDefinition(
   instructions: (l) => l.gameCupShuffleHowTo,
   interactionType: Interaction.tap,
   accent: Ink.coral,
-  scoreConfig: const ScoreConfig(base: 6, bonus: 6),
+  scoreConfig: const ScoreConfig(base: 6),
   assetManifest: const ['cup', 'ball', 'table'],
   create: CupShuffleScene.new,
   thumbnail: (c, s) {

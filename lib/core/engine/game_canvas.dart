@@ -3,7 +3,6 @@ import 'dart:ui' as ui;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
-import '../sketch/ink.dart';
 import '../sketch/pen.dart';
 import 'game_scene.dart';
 import 'game_session.dart';
@@ -59,7 +58,7 @@ class _GameCanvasState extends State<GameCanvas> with SingleTickerProviderStateM
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, box) {
-        final w = GameScene.world;
+        const w = GameScene.world;
         final scale = (box.maxWidth / w.width) < (box.maxHeight / w.height)
             ? box.maxWidth / w.width
             : box.maxHeight / w.height;
@@ -130,7 +129,7 @@ class ScenePainter extends CustomPainter {
     scene.paintEffects(canvas);
     canvas.restore();
     // Hand-drawn notebook frame around the play area.
-    SpriteCache.draw(canvas, 'world-frame', (c) => Pen.shape(c, frame, width: 2.6, seed: 11, ink: Ink.navy));
+    SpriteCache.draw(canvas, 'world-frame', (c) => Pen.shape(c, frame, width: 2.6, seed: 11));
     canvas.restore();
   }
 

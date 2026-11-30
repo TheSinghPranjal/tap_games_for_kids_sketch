@@ -227,7 +227,7 @@ class RocketLaunchScene extends GameScene {
 
   @override
   void paintProgressIcon(Canvas c, Size s) =>
-      sprite(c, 'rocket-icon', s.center(Offset.zero), (c) => Props.rocket(c), scale: s.width / 64, rotation: 0.5);
+      sprite(c, 'rocket-icon', s.center(Offset.zero), Props.rocket, scale: s.width / 64, rotation: 0.5);
 }
 
 final rocketLaunchGame = GameDefinition(

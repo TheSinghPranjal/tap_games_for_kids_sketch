@@ -162,7 +162,7 @@ final tidyUpGame = GameDefinition(
   instructions: (l) => l.gameTidyUpHowTo,
   interactionType: Interaction.drag,
   accent: Ink.coral,
-  scoreConfig: const ScoreConfig(base: 2, bonus: 8),
+  scoreConfig: const ScoreConfig(bonus: 8),
   assetManifest: const ['teddy', 'book', 'shirt', 'toy-chest', 'bookcase', 'wardrobe'],
   create: TidyUpScene.new,
   thumbnail: (c, s) {

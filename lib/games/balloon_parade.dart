@@ -144,7 +144,7 @@ class BalloonScene extends GameScene {
     c,
     'balloon-0-0',
     s.center(const Offset(0, -4)),
-    (c) => Props.balloon(c, _balloonColors[0], seed: 1),
+    (c) => Props.balloon(c, _balloonColors[0]),
     scale: s.width / 90,
   );
 }

@@ -19,6 +19,11 @@ extension InteractionX on Interaction {
   };
 }
 
+/// Which hub tab a game lives in. Tap and drag games are the core skill
+/// games; [others] holds learning games (shapes, colours, animals, counting...)
+/// and anything that mixes tapping and dragging.
+enum GameCategory { tap, drag, others }
+
 class ScoreConfig {
   const ScoreConfig({this.base = 2, this.bonus = 6});
 
@@ -43,7 +48,8 @@ class GameDefinition {
     this.roundSeconds = 60,
     this.assetManifest = const [],
     this.isEnabled = true,
-  });
+    GameCategory? category,
+  }) : _category = category;
 
   final String gameId;
   final LocalizedText name;
@@ -64,6 +70,17 @@ class GameDefinition {
   final List<String> assetManifest;
   final bool isEnabled;
   final GameScene Function(ScoreConfig config) create;
+
+  final GameCategory? _category;
+
+  /// The hub tab: explicit for learning games, otherwise from [interactionType].
+  GameCategory get category =>
+      _category ??
+      switch (interactionType) {
+        Interaction.tap => GameCategory.tap,
+        Interaction.drag => GameCategory.drag,
+        Interaction.tapDrag => GameCategory.others,
+      };
 
   /// Paints the hand-drawn hub thumbnail into [size].
   final void Function(Canvas c, Size size) thumbnail;

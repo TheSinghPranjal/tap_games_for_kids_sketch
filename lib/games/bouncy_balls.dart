@@ -138,7 +138,7 @@ class BouncyBallScene extends GameScene {
         trail: false,
         onArrive: () {
           _bucketBounce[i] = 0;
-          fx.burst(bucketAt(i) + const Offset(0, -30), colors: [_ballColors[i], Ink.yellow], count: 8);
+          fx.burst(bucketAt(i) + const Offset(0, -30), colors: [_ballColors[i], Ink.yellow]);
         },
       );
     } else {
@@ -186,7 +186,7 @@ class BouncyBallScene extends GameScene {
     );
     final body = Pen.poly(const [Offset(-42, -28), Offset(42, -28), Offset(32, 40), Offset(-32, 40)]);
     Pen.shape(c, body, fill: color, solid: true, hatch: Ink.shade(color, 0.15), seed: 3);
-    Pen.shape(c, Pen.oval(const Offset(0, -28), 42, 9), fill: Ink.shade(color, 0.35), solid: true, seed: 5, width: 2.2);
+    Pen.shape(c, Pen.oval(const Offset(0, -28), 42, 9), fill: Ink.shade(color, 0.35), solid: true, seed: 5);
     Pen.shape(c, Pen.rrect(const Rect.fromLTWH(-36, 0, 72, 12), 4), fill: Ink.white, solid: true, width: 1.8, seed: 6);
   }
 

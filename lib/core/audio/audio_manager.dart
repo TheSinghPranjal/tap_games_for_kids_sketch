@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleListener, AppLifecycleState, Curves;
 
-import 'app_settings.dart';
+import '../settings/app_settings.dart';
 
 enum Sfx { tap, pop, collect, bonus, gem, chirp, splash, whoosh, cheer, soft }
 
@@ -46,11 +46,7 @@ class AudioManager {
       AudioPlayer.global
           .setAudioContext(
             AudioContext(
-              android: const AudioContextAndroid(
-                usageType: AndroidUsageType.game,
-                contentType: AndroidContentType.music,
-                audioFocus: AndroidAudioFocus.none,
-              ),
+              android: const AudioContextAndroid(usageType: AndroidUsageType.game, audioFocus: AndroidAudioFocus.none),
               iOS: AudioContextIOS(category: AVAudioSessionCategory.ambient),
             ),
           )
@@ -80,7 +76,11 @@ class AudioManager {
 
   Future<void> _startMusic() async {
     try {
-      final player = _music ??= AudioPlayer()..setReleaseMode(ReleaseMode.loop);
+      var player = _music;
+      if (player == null) {
+        player = _music = AudioPlayer();
+        await player.setReleaseMode(ReleaseMode.loop);
+      }
       if (player.state == PlayerState.playing) return _fadeTo(_musicVolume);
       _tune ??= compute(_synthTune, null);
       final bytes = await _tune!;
@@ -186,7 +186,7 @@ class AudioManager {
       case Sfx.bonus:
         return _tones([(784, 0.06), (988, 0.06), (1318, 0.12)], vol: 0.35);
       case Sfx.gem:
-        return _tones([(1046, 0.07), (1318, 0.07), (1568, 0.16)], vol: 0.3);
+        return _tones([(1046, 0.07), (1318, 0.07), (1568, 0.16)]);
       case Sfx.chirp:
         return _sweep(1400, 2100, 0.09, vol: 0.25);
       case Sfx.splash:
@@ -194,7 +194,7 @@ class AudioManager {
       case Sfx.whoosh:
         return _sweep(300, 700, 0.18, vol: 0.18);
       case Sfx.cheer:
-        return _tones([(523, 0.09), (659, 0.09), (784, 0.09), (1046, 0.2)], vol: 0.3);
+        return _tones([(523, 0.09), (659, 0.09), (784, 0.09), (1046, 0.2)]);
       case Sfx.soft:
         return _tones([(392, 0.12)], vol: 0.2);
     }

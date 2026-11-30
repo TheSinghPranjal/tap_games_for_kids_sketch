@@ -156,7 +156,7 @@ class HatchChickScene extends GameScene {
         sprite(c, 'egg-$color-3', eggAt, (c) => Props.egg(c, _eggColors[color], cracks: 3, seed: color + 1));
         c.restore();
         final chickY = eggAt.dy - 12 - k * 28 - bump(((t - 0.4) * 2).clamp(0, 1)) * 12;
-        sprite(c, 'chick-happy', Offset(eggAt.dx, chickY), (c) => Critters.chick(c), scale: 1.4 * (0.6 + 0.4 * k));
+        sprite(c, 'chick-happy', Offset(eggAt.dx, chickY), Critters.chick, scale: 1.4 * (0.6 + 0.4 * k));
         c.save();
         c.translate(eggAt.dx + k * 40, eggAt.dy - k * 60);
         c.rotate(k * 0.9);
@@ -174,9 +174,9 @@ class HatchChickScene extends GameScene {
         c,
         'chick-happy',
         Offset(x, nestAt.dy + 60 - hop),
-        (c) => Critters.chick(c),
+        Critters.chick,
         scale: 1.1,
-        opacity: (1 - (age - 2).clamp(0, 0.6) / 0.6),
+        opacity: 1 - (age - 2).clamp(0, 0.6) / 0.6,
       );
     }
     // Hatch progress: dots under the nest.
@@ -204,7 +204,7 @@ class HatchChickScene extends GameScene {
 
   @override
   void paintProgressIcon(Canvas c, Size s) =>
-      sprite(c, 'chick-happy', s.center(Offset.zero), (c) => Critters.chick(c), scale: s.width / 40);
+      sprite(c, 'chick-happy', s.center(Offset.zero), Critters.chick, scale: s.width / 40);
 }
 
 final hatchChickGame = GameDefinition(
@@ -220,7 +220,7 @@ final hatchChickGame = GameDefinition(
   thumbnail: (c, s) {
     Thumb.scene(c, s, Ink.tint(Ink.yellow, 0.25));
     Thumb.put(c, s, 0.38, 0.55, (c) => Props.egg(c, Ink.cream, cracks: 2));
-    Thumb.put(c, s, 0.66, 0.6, (c) => Critters.chick(c), scale: 1.2);
+    Thumb.put(c, s, 0.66, 0.6, Critters.chick, scale: 1.2);
     Thumb.put(c, s, 0.5, 0.9, (c) => Props.nest(c, w: 130));
   },
 );

@@ -47,7 +47,6 @@
   "rewardsYay": "Yay!",
   "hubTitle": "Tap & Drag Games",
   "hubSubtitle": "Pick a game and play!",
-  "filterAll": "All Games",
   "filterTap": "Tap",
   "filterDrag": "Drag",
   "filterFavorites": "Favorites",
@@ -74,7 +73,6 @@
   "play": "Play",
   "resting": "Resting",
   "favoritesEmpty": "Tap a heart to save your favorite games here!",
-  "moreDragGamesSoon": "More drag games are coming soon!",
   "back": "Back",
   "settings": "Settings",
   "gemsCount": "{count, plural, =1{1 gem} other{{count} gems}}",
@@ -624,5 +622,389 @@
   "gamePondPathHowTo": "Drag each stone into the gap with the same shape.",
   "gameSleepingMonsterName": "Don't Wake the Monster",
   "gameSleepingMonsterGoal": "Shoo the babies before they wake daddy!",
-  "gameSleepingMonsterHowTo": "Drag or swipe the baby monsters off the screen before they poke the sleepy monster."
+  "gameSleepingMonsterHowTo": "Drag or swipe the baby monsters off the screen before they poke the sleepy monster.",
+  "filterOthers": "Others",
+  "moreGamesSoon": "More games are coming soon!",
+  "gameTryAnother": "Try another spot!",
+  "gameWrongColor": "Match the colour!",
+  "gameColorMatch": "Colour match!",
+  "gameRecycle": "Recycle it!",
+  "gameNotHungry": "Not my snack!",
+  "gameSnackTime": "Snack time!",
+  "gameTooWarm": "Too warm for that!",
+  "gameTooCold": "Too cold for that!",
+  "gameSummerWinter": "Summer or winter?",
+  "gameSummer": "Summer",
+  "gameWinter": "Winter",
+  "gameThatsNight": "That's for night-time!",
+  "gameThatsDay": "That's for daytime!",
+  "gameDayNight": "Day or night?",
+  "gameParkCars": "Park the cars!",
+  "gameMailTime": "Deliver the mail!",
+  "gameTooSmall": "That one is small!",
+  "gameTooBig": "That one is big!",
+  "gameBigSmall": "Big or small?",
+  "gameBig": "BIG",
+  "gameSmall": "small",
+  "gameFindShadow": "Find the shadows!",
+  "gameJigsaw": "Finish the picture!",
+  "gameSnowman": "Build a snowman!",
+  "gameDressBear": "Dress the bear!",
+  "gamePizza": "Add the toppings!",
+  "gameCake": "Add the candles!",
+  "gameGarden": "Plant the seeds!",
+  "gameMemory": "Find the pairs!",
+  "progPopped": "{count} popped",
+  "@progPopped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progHellos": "{count} hellos",
+  "@progHellos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progFireworks": "{count, plural, =1{1 firework} other{{count} fireworks}}",
+  "@progFireworks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progApples": "{count, plural, =1{1 apple} other{{count} apples}}",
+  "@progApples": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progSnowflakes": "{count, plural, =1{1 snowflake} other{{count} snowflakes}}",
+  "@progSnowflakes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progPopcorn": "{count} popcorn",
+  "@progPopcorn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progLeaves": "{count, plural, =1{1 leaf} other{{count} leaves}}",
+  "@progLeaves": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progKites": "{count, plural, =1{1 kite} other{{count} kites}}",
+  "@progKites": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progHops": "{count, plural, =1{1 hop} other{{count} hops}}",
+  "@progHops": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progQuacks": "{count, plural, =1{1 quack} other{{count} quacks}}",
+  "@progQuacks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progSorted": "{count} sorted",
+  "@progSorted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progSnacks": "{count, plural, =1{1 snack} other{{count} snacks}}",
+  "@progSnacks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progParked": "{count} parked",
+  "@progParked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progLetters": "{count, plural, =1{1 letter} other{{count} letters}}",
+  "@progLetters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progMatched": "{count} matched",
+  "@progMatched": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progPuzzles": "{count, plural, =1{1 puzzle} other{{count} puzzles}}",
+  "@progPuzzles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progSnowmen": "{count, plural, =1{1 snowman} other{{count} snowmen}}",
+  "@progSnowmen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progOutfits": "{count, plural, =1{1 outfit} other{{count} outfits}}",
+  "@progOutfits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progPizzas": "{count, plural, =1{1 pizza} other{{count} pizzas}}",
+  "@progPizzas": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progCakes": "{count, plural, =1{1 cake} other{{count} cakes}}",
+  "@progCakes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progRight": "{count} correct",
+  "@progRight": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quizFindShape": "{shape, select, circle{Find the circle!} square{Find the square!} triangle{Find the triangle!} star{Find the star!} heart{Find the heart!} rectangle{Find the rectangle!} oval{Find the oval!} other{Find the diamond!}}",
+  "@quizFindShape": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "quizFindColor": "{color, select, red{Which one is red?} yellow{Which one is yellow?} blue{Which one is blue?} green{Which one is green?} orange{Which one is orange?} purple{Which one is purple?} pink{Which one is pink?} other{Which one is brown?}}",
+  "@quizFindColor": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "quizFindAnimal": "{animal, select, cat{Where is the cat?} dog{Where is the dog?} bunny{Where is the bunny?} duck{Where is the duck?} pig{Where is the pig?} cow{Where is the cow?} sheep{Where is the sheep?} fish{Where is the fish?} bee{Where is the bee?} penguin{Where is the penguin?} frog{Where is the frog?} turtle{Where is the turtle?} owl{Where is the owl?} other{Where is the ladybug?}}",
+  "@quizFindAnimal": {
+    "placeholders": {
+      "animal": {
+        "type": "String"
+      }
+    }
+  },
+  "quizFindFruit": "{fruit, select, apple{Find the apple!} banana{Find the banana!} orange{Find the orange!} grapes{Find the grapes!} strawberry{Find the strawberry!} watermelon{Find the watermelon!} pear{Find the pear!} other{Find the cherries!}}",
+  "@quizFindFruit": {
+    "placeholders": {
+      "fruit": {
+        "type": "String"
+      }
+    }
+  },
+  "quizFeeling": "{feeling, select, happy{Who feels happy?} sad{Who feels sad?} surprised{Who is surprised?} sleepy{Who is sleepy?} other{Who is being silly?}}",
+  "@quizFeeling": {
+    "placeholders": {
+      "feeling": {
+        "type": "String"
+      }
+    }
+  },
+  "quizFindLetter": "Find the letter {letter}!",
+  "@quizFindLetter": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "quizFindNumber": "Find number {number}!",
+  "@quizFindNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "quizHowMany": "How many?",
+  "quizBiggest": "Tap the biggest one!",
+  "quizSmallest": "Tap the smallest one!",
+  "quizOddOne": "Which one is different?",
+  "quizWhichShadow": "Which shadow matches?",
+  "quizMix": "What colour do they make?",
+  "quizMore": "Which plate has more?",
+  "quizFewer": "Which plate has fewer?",
+  "quizWhatNext": "What comes next?",
+  "gameBubbleBathName": "Bubble Bath Pop",
+  "gameBubbleBathGoal": "Pop the bath-time bubbles!",
+  "gameBubbleBathHowTo": "Tap the bubbles as they float up. Find the duck bubble!",
+  "gamePeekabooName": "Peekaboo Bunnies",
+  "gamePeekabooGoal": "Say hi to the bunnies!",
+  "gamePeekabooHowTo": "Tap a bunny when it peeks out of its burrow.",
+  "gameFireworksName": "Firework Night",
+  "gameFireworksGoal": "Light up the night sky!",
+  "gameFireworksHowTo": "Tap the little rockets to make fireworks.",
+  "gameOrchardName": "Apple Picking",
+  "gameOrchardGoal": "Fill the basket with apples!",
+  "gameOrchardHowTo": "Tap the red apples on the tree to pick them.",
+  "gameSnowflakeName": "Snowflake Dance",
+  "gameSnowflakeGoal": "Catch the dancing snowflakes!",
+  "gameSnowflakeHowTo": "Tap the snowflakes before they reach the snow.",
+  "gamePopcornName": "Popcorn Party",
+  "gamePopcornGoal": "Catch the jumping popcorn!",
+  "gamePopcornHowTo": "Tap the popcorn while it flies out of the pot.",
+  "gameLeavesName": "Falling Leaves",
+  "gameLeavesGoal": "Catch the autumn leaves!",
+  "gameLeavesHowTo": "Tap the leaves as they float down from the tree.",
+  "gameKitesName": "Kite Festival",
+  "gameKitesGoal": "Make the kites dance!",
+  "gameKitesHowTo": "Tap the kites as the wind carries them past.",
+  "gameSheepName": "Sheep Hop",
+  "gameSheepGoal": "Help the sheep jump the fence!",
+  "gameSheepHowTo": "Tap a sheep at the fence to make it hop over.",
+  "gameDucksName": "Rubber Duck River",
+  "gameDucksGoal": "Say hi to the floating ducks!",
+  "gameDucksHowTo": "Tap the rubber ducks as they bob down the stream.",
+  "gameCrayonCupsName": "Crayon Cups",
+  "gameCrayonCupsGoal": "Sort the colours into pots!",
+  "gameCrayonCupsHowTo": "Drag each thing to the pot of the same colour.",
+  "gameRecycleName": "Recycling Helper",
+  "gameRecycleGoal": "Help sort the recycling!",
+  "gameRecycleHowTo": "Drag paper, plastic and glass into the bin with the same picture.",
+  "gameSnacksName": "Snack Time",
+  "gameSnacksGoal": "Feed every pet its snack!",
+  "gameSnacksHowTo": "Drag each snack to the pet that loves it.",
+  "gameSeasonsName": "Summer or Winter",
+  "gameSeasonsGoal": "Sort things for hot and cold days!",
+  "gameSeasonsHowTo": "Drag each thing to the sunny side or the snowy side.",
+  "gameDayNightName": "Day or Night",
+  "gameDayNightGoal": "What belongs in the day or night?",
+  "gameDayNightHowTo": "Drag each picture to the daytime sky or the night sky.",
+  "gameGarageName": "Park the Cars",
+  "gameGarageGoal": "Park every car at home!",
+  "gameGarageHowTo": "Drag each car into the garage with the same colour door.",
+  "gameMailName": "Little Mail Carrier",
+  "gameMailGoal": "Deliver the letters by shape!",
+  "gameMailHowTo": "Drag each letter to the mailbox with the same shape as its stamp.",
+  "gameBigSmallName": "Big or Small",
+  "gameBigSmallGoal": "Sort the big and little things!",
+  "gameBigSmallHowTo": "Drag big things to the big box and small things to the small box.",
+  "gameShadowName": "Shadow Match",
+  "gameShadowGoal": "Match each picture to its shadow!",
+  "gameShadowHowTo": "Drag each picture onto the shadow with the same shape.",
+  "gameJigsawName": "Jigsaw Fun",
+  "gameJigsawGoal": "Put the picture back together!",
+  "gameJigsawHowTo": "Drag each puzzle piece to its place in the frame.",
+  "gameSnowmanName": "Build a Snowman",
+  "gameSnowmanGoal": "Build a happy snowman!",
+  "gameSnowmanHowTo": "Drag the snowballs, hat and scarf to their places.",
+  "gameDressBearName": "Dress the Bear",
+  "gameDressBearGoal": "Get Teddy ready for a walk!",
+  "gameDressBearHowTo": "Drag the hat, glasses, scarf and boots onto the bear.",
+  "gamePizzaName": "Pizza Chef",
+  "gamePizzaGoal": "Make a yummy pizza!",
+  "gamePizzaHowTo": "Drag the toppings onto the pizza to fill every spot.",
+  "gameCakeName": "Birthday Cake",
+  "gameCakeGoal": "Decorate the birthday cake!",
+  "gameCakeHowTo": "Drag the candles onto the cake to light them.",
+  "gameGardenName": "Little Gardener",
+  "gameGardenGoal": "Grow a garden of flowers!",
+  "gameGardenHowTo": "Drag the seed packets into the holes to grow flowers.",
+  "gameShapeFinderName": "Shape Finder",
+  "gameShapeFinderGoal": "Learn circles, stars and more!",
+  "gameShapeFinderHowTo": "Tap the shape you are asked for.",
+  "gameColorFinderName": "Colour Finder",
+  "gameColorFinderGoal": "Learn the colours!",
+  "gameColorFinderHowTo": "Tap the paint splat of the colour you are asked for.",
+  "gameAnimalsName": "Animal Friends",
+  "gameAnimalsGoal": "Meet the farm and pet animals!",
+  "gameAnimalsHowTo": "Tap the animal you are asked to find.",
+  "gameCountName": "Count with Me",
+  "gameCountGoal": "Count from 1 to 9!",
+  "gameCountHowTo": "Count the fruit, then tap the right number.",
+  "gameSizesName": "Biggest and Smallest",
+  "gameSizesGoal": "Spot big and small!",
+  "gameSizesHowTo": "Tap the biggest or the smallest one, as asked.",
+  "gameOddOneName": "Odd One Out",
+  "gameOddOneGoal": "Find the one that is different!",
+  "gameOddOneHowTo": "Look at all the cards and tap the one that does not match.",
+  "gameMemoryName": "Memory Match",
+  "gameMemoryGoal": "Find the matching animal pairs!",
+  "gameMemoryHowTo": "Tap two cards to flip them. Find all the pairs!",
+  "gameLettersName": "Letter Hunt",
+  "gameLettersGoal": "Learn the ABC!",
+  "gameLettersHowTo": "Find the block with the same letter as the big one.",
+  "gameNumbersName": "Number Hunt",
+  "gameNumbersGoal": "Learn the numbers!",
+  "gameNumbersHowTo": "Count the dots and tap the block with that number.",
+  "gameWhoseShadowName": "Whose Shadow?",
+  "gameWhoseShadowGoal": "Which shadow belongs to who?",
+  "gameWhoseShadowHowTo": "Look at the animal and tap its shadow.",
+  "gameColorMixName": "Colour Mixing",
+  "gameColorMixGoal": "See what colours make!",
+  "gameColorMixHowTo": "Two paints mix together. Tap the colour they make.",
+  "gameFeelingsName": "Feelings Faces",
+  "gameFeelingsGoal": "Learn happy, sad and more!",
+  "gameFeelingsHowTo": "Tap the face that shows the feeling you are asked for.",
+  "gameMoreLessName": "More or Less",
+  "gameMoreLessGoal": "Which has more? Which has fewer?",
+  "gameMoreLessHowTo": "Look at both plates and tap the one you are asked for.",
+  "gameFruitsName": "Yummy Fruits",
+  "gameFruitsGoal": "Learn the names of fruits!",
+  "gameFruitsHowTo": "Tap the fruit you are asked to find.",
+  "gameWhatNextName": "What Comes Next?",
+  "gameWhatNextGoal": "Finish the pattern!",
+  "gameWhatNextHowTo": "Look at the pattern and tap the shape that comes next."
 }

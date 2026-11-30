@@ -76,7 +76,7 @@ class IceCreamCatchScene extends GameScene {
     }
     if (s.y >= groundY - 10) {
       // A missed scoop just goes splat; nothing is lost.
-      fx.burst(Offset(s.x, groundY - 6), colors: [_flavors[s.flavor], Ink.white], count: 8, speed: 70);
+      fx.burst(Offset(s.x, groundY - 6), colors: [_flavors[s.flavor], Ink.white], speed: 70);
       fx.floatText(Offset(s.x, groundY - 40), tr.oops);
       ctx.onSfx(Sfx.soft);
       _scoop = null;
@@ -112,7 +112,7 @@ class IceCreamCatchScene extends GameScene {
   }
 
   static void _drawCone(Canvas c, Offset at, double scale, {int? flavor, bool sprinkles = false}) {
-    sprite(c, 'cone', at, (c) => Props.cone(c), scale: scale);
+    sprite(c, 'cone', at, Props.cone, scale: scale);
     if (flavor != null) {
       sprite(
         c,
@@ -151,7 +151,7 @@ class IceCreamCatchScene extends GameScene {
   @override
   void paintBackground(Canvas c) {
     c.drawRect(GameScene.worldRect, Pen.fillPaint(_sky));
-    Paper.gridOverlay(c, GameScene.worldRect, alpha: 0.35, cell: 20);
+    Paper.gridOverlay(c, GameScene.worldRect, alpha: 0.35);
     for (final (o, w) in [
       (const Offset(70, 150), 90.0),
       (const Offset(290, 230), 80.0),

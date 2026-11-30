@@ -64,8 +64,7 @@ import 'app_localizations_hi.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -73,8 +72,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -86,21 +84,15 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('es'),
-    Locale('fr'),
-    Locale('hi'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('es'), Locale('fr'), Locale('hi')];
 
   /// No description provided for @appTitle.
   ///
@@ -186,12 +178,6 @@ abstract class AppLocalizations {
   /// **'Pick a game and play!'**
   String get hubSubtitle;
 
-  /// No description provided for @filterAll.
-  ///
-  /// In en, this message translates to:
-  /// **'All Games'**
-  String get filterAll;
-
   /// No description provided for @filterTap.
   ///
   /// In en, this message translates to:
@@ -269,12 +255,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap a heart to save your favorite games here!'**
   String get favoritesEmpty;
-
-  /// No description provided for @moreDragGamesSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'More drag games are coming soon!'**
-  String get moreDragGamesSoon;
 
   /// No description provided for @back.
   ///
@@ -1667,10 +1647,1137 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drag or swipe the baby monsters off the screen before they poke the sleepy monster.'**
   String get gameSleepingMonsterHowTo;
+
+  /// No description provided for @filterOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Others'**
+  String get filterOthers;
+
+  /// No description provided for @moreGamesSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'More games are coming soon!'**
+  String get moreGamesSoon;
+
+  /// No description provided for @gameTryAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another spot!'**
+  String get gameTryAnother;
+
+  /// No description provided for @gameWrongColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Match the colour!'**
+  String get gameWrongColor;
+
+  /// No description provided for @gameColorMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour match!'**
+  String get gameColorMatch;
+
+  /// No description provided for @gameRecycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recycle it!'**
+  String get gameRecycle;
+
+  /// No description provided for @gameNotHungry.
+  ///
+  /// In en, this message translates to:
+  /// **'Not my snack!'**
+  String get gameNotHungry;
+
+  /// No description provided for @gameSnackTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Snack time!'**
+  String get gameSnackTime;
+
+  /// No description provided for @gameTooWarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Too warm for that!'**
+  String get gameTooWarm;
+
+  /// No description provided for @gameTooCold.
+  ///
+  /// In en, this message translates to:
+  /// **'Too cold for that!'**
+  String get gameTooCold;
+
+  /// No description provided for @gameSummerWinter.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer or winter?'**
+  String get gameSummerWinter;
+
+  /// No description provided for @gameSummer.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer'**
+  String get gameSummer;
+
+  /// No description provided for @gameWinter.
+  ///
+  /// In en, this message translates to:
+  /// **'Winter'**
+  String get gameWinter;
+
+  /// No description provided for @gameThatsNight.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s for night-time!'**
+  String get gameThatsNight;
+
+  /// No description provided for @gameThatsDay.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s for daytime!'**
+  String get gameThatsDay;
+
+  /// No description provided for @gameDayNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Day or night?'**
+  String get gameDayNight;
+
+  /// No description provided for @gameParkCars.
+  ///
+  /// In en, this message translates to:
+  /// **'Park the cars!'**
+  String get gameParkCars;
+
+  /// No description provided for @gameMailTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver the mail!'**
+  String get gameMailTime;
+
+  /// No description provided for @gameTooSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'That one is small!'**
+  String get gameTooSmall;
+
+  /// No description provided for @gameTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'That one is big!'**
+  String get gameTooBig;
+
+  /// No description provided for @gameBigSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Big or small?'**
+  String get gameBigSmall;
+
+  /// No description provided for @gameBig.
+  ///
+  /// In en, this message translates to:
+  /// **'BIG'**
+  String get gameBig;
+
+  /// No description provided for @gameSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'small'**
+  String get gameSmall;
+
+  /// No description provided for @gameFindShadow.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the shadows!'**
+  String get gameFindShadow;
+
+  /// No description provided for @gameJigsaw.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the picture!'**
+  String get gameJigsaw;
+
+  /// No description provided for @gameSnowman.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a snowman!'**
+  String get gameSnowman;
+
+  /// No description provided for @gameDressBear.
+  ///
+  /// In en, this message translates to:
+  /// **'Dress the bear!'**
+  String get gameDressBear;
+
+  /// No description provided for @gamePizza.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the toppings!'**
+  String get gamePizza;
+
+  /// No description provided for @gameCake.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the candles!'**
+  String get gameCake;
+
+  /// No description provided for @gameGarden.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant the seeds!'**
+  String get gameGarden;
+
+  /// No description provided for @gameMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the pairs!'**
+  String get gameMemory;
+
+  /// No description provided for @progPopped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} popped'**
+  String progPopped(int count);
+
+  /// No description provided for @progHellos.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} hellos'**
+  String progHellos(int count);
+
+  /// No description provided for @progFireworks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 firework} other{{count} fireworks}}'**
+  String progFireworks(int count);
+
+  /// No description provided for @progApples.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 apple} other{{count} apples}}'**
+  String progApples(int count);
+
+  /// No description provided for @progSnowflakes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 snowflake} other{{count} snowflakes}}'**
+  String progSnowflakes(int count);
+
+  /// No description provided for @progPopcorn.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} popcorn'**
+  String progPopcorn(int count);
+
+  /// No description provided for @progLeaves.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 leaf} other{{count} leaves}}'**
+  String progLeaves(int count);
+
+  /// No description provided for @progKites.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 kite} other{{count} kites}}'**
+  String progKites(int count);
+
+  /// No description provided for @progHops.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hop} other{{count} hops}}'**
+  String progHops(int count);
+
+  /// No description provided for @progQuacks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 quack} other{{count} quacks}}'**
+  String progQuacks(int count);
+
+  /// No description provided for @progSorted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sorted'**
+  String progSorted(int count);
+
+  /// No description provided for @progSnacks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 snack} other{{count} snacks}}'**
+  String progSnacks(int count);
+
+  /// No description provided for @progParked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} parked'**
+  String progParked(int count);
+
+  /// No description provided for @progLetters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 letter} other{{count} letters}}'**
+  String progLetters(int count);
+
+  /// No description provided for @progMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} matched'**
+  String progMatched(int count);
+
+  /// No description provided for @progPuzzles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 puzzle} other{{count} puzzles}}'**
+  String progPuzzles(int count);
+
+  /// No description provided for @progSnowmen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 snowman} other{{count} snowmen}}'**
+  String progSnowmen(int count);
+
+  /// No description provided for @progOutfits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 outfit} other{{count} outfits}}'**
+  String progOutfits(int count);
+
+  /// No description provided for @progPizzas.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 pizza} other{{count} pizzas}}'**
+  String progPizzas(int count);
+
+  /// No description provided for @progCakes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 cake} other{{count} cakes}}'**
+  String progCakes(int count);
+
+  /// No description provided for @progRight.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} correct'**
+  String progRight(int count);
+
+  /// No description provided for @quizFindShape.
+  ///
+  /// In en, this message translates to:
+  /// **'{shape, select, circle{Find the circle!} square{Find the square!} triangle{Find the triangle!} star{Find the star!} heart{Find the heart!} rectangle{Find the rectangle!} oval{Find the oval!} other{Find the diamond!}}'**
+  String quizFindShape(String shape);
+
+  /// No description provided for @quizFindColor.
+  ///
+  /// In en, this message translates to:
+  /// **'{color, select, red{Which one is red?} yellow{Which one is yellow?} blue{Which one is blue?} green{Which one is green?} orange{Which one is orange?} purple{Which one is purple?} pink{Which one is pink?} other{Which one is brown?}}'**
+  String quizFindColor(String color);
+
+  /// No description provided for @quizFindAnimal.
+  ///
+  /// In en, this message translates to:
+  /// **'{animal, select, cat{Where is the cat?} dog{Where is the dog?} bunny{Where is the bunny?} duck{Where is the duck?} pig{Where is the pig?} cow{Where is the cow?} sheep{Where is the sheep?} fish{Where is the fish?} bee{Where is the bee?} penguin{Where is the penguin?} frog{Where is the frog?} turtle{Where is the turtle?} owl{Where is the owl?} other{Where is the ladybug?}}'**
+  String quizFindAnimal(String animal);
+
+  /// No description provided for @quizFindFruit.
+  ///
+  /// In en, this message translates to:
+  /// **'{fruit, select, apple{Find the apple!} banana{Find the banana!} orange{Find the orange!} grapes{Find the grapes!} strawberry{Find the strawberry!} watermelon{Find the watermelon!} pear{Find the pear!} other{Find the cherries!}}'**
+  String quizFindFruit(String fruit);
+
+  /// No description provided for @quizFeeling.
+  ///
+  /// In en, this message translates to:
+  /// **'{feeling, select, happy{Who feels happy?} sad{Who feels sad?} surprised{Who is surprised?} sleepy{Who is sleepy?} other{Who is being silly?}}'**
+  String quizFeeling(String feeling);
+
+  /// No description provided for @quizFindLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the letter {letter}!'**
+  String quizFindLetter(String letter);
+
+  /// No description provided for @quizFindNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Find number {number}!'**
+  String quizFindNumber(int number);
+
+  /// No description provided for @quizHowMany.
+  ///
+  /// In en, this message translates to:
+  /// **'How many?'**
+  String get quizHowMany;
+
+  /// No description provided for @quizBiggest.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the biggest one!'**
+  String get quizBiggest;
+
+  /// No description provided for @quizSmallest.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the smallest one!'**
+  String get quizSmallest;
+
+  /// No description provided for @quizOddOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one is different?'**
+  String get quizOddOne;
+
+  /// No description provided for @quizWhichShadow.
+  ///
+  /// In en, this message translates to:
+  /// **'Which shadow matches?'**
+  String get quizWhichShadow;
+
+  /// No description provided for @quizMix.
+  ///
+  /// In en, this message translates to:
+  /// **'What colour do they make?'**
+  String get quizMix;
+
+  /// No description provided for @quizMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Which plate has more?'**
+  String get quizMore;
+
+  /// No description provided for @quizFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Which plate has fewer?'**
+  String get quizFewer;
+
+  /// No description provided for @quizWhatNext.
+  ///
+  /// In en, this message translates to:
+  /// **'What comes next?'**
+  String get quizWhatNext;
+
+  /// No description provided for @gameBubbleBathName.
+  ///
+  /// In en, this message translates to:
+  /// **'Bubble Bath Pop'**
+  String get gameBubbleBathName;
+
+  /// No description provided for @gameBubbleBathGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Pop the bath-time bubbles!'**
+  String get gameBubbleBathGoal;
+
+  /// No description provided for @gameBubbleBathHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the bubbles as they float up. Find the duck bubble!'**
+  String get gameBubbleBathHowTo;
+
+  /// No description provided for @gamePeekabooName.
+  ///
+  /// In en, this message translates to:
+  /// **'Peekaboo Bunnies'**
+  String get gamePeekabooName;
+
+  /// No description provided for @gamePeekabooGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Say hi to the bunnies!'**
+  String get gamePeekabooGoal;
+
+  /// No description provided for @gamePeekabooHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a bunny when it peeks out of its burrow.'**
+  String get gamePeekabooHowTo;
+
+  /// No description provided for @gameFireworksName.
+  ///
+  /// In en, this message translates to:
+  /// **'Firework Night'**
+  String get gameFireworksName;
+
+  /// No description provided for @gameFireworksGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Light up the night sky!'**
+  String get gameFireworksGoal;
+
+  /// No description provided for @gameFireworksHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the little rockets to make fireworks.'**
+  String get gameFireworksHowTo;
+
+  /// No description provided for @gameOrchardName.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple Picking'**
+  String get gameOrchardName;
+
+  /// No description provided for @gameOrchardGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill the basket with apples!'**
+  String get gameOrchardGoal;
+
+  /// No description provided for @gameOrchardHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the red apples on the tree to pick them.'**
+  String get gameOrchardHowTo;
+
+  /// No description provided for @gameSnowflakeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Snowflake Dance'**
+  String get gameSnowflakeName;
+
+  /// No description provided for @gameSnowflakeGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Catch the dancing snowflakes!'**
+  String get gameSnowflakeGoal;
+
+  /// No description provided for @gameSnowflakeHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the snowflakes before they reach the snow.'**
+  String get gameSnowflakeHowTo;
+
+  /// No description provided for @gamePopcornName.
+  ///
+  /// In en, this message translates to:
+  /// **'Popcorn Party'**
+  String get gamePopcornName;
+
+  /// No description provided for @gamePopcornGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Catch the jumping popcorn!'**
+  String get gamePopcornGoal;
+
+  /// No description provided for @gamePopcornHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the popcorn while it flies out of the pot.'**
+  String get gamePopcornHowTo;
+
+  /// No description provided for @gameLeavesName.
+  ///
+  /// In en, this message translates to:
+  /// **'Falling Leaves'**
+  String get gameLeavesName;
+
+  /// No description provided for @gameLeavesGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Catch the autumn leaves!'**
+  String get gameLeavesGoal;
+
+  /// No description provided for @gameLeavesHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the leaves as they float down from the tree.'**
+  String get gameLeavesHowTo;
+
+  /// No description provided for @gameKitesName.
+  ///
+  /// In en, this message translates to:
+  /// **'Kite Festival'**
+  String get gameKitesName;
+
+  /// No description provided for @gameKitesGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the kites dance!'**
+  String get gameKitesGoal;
+
+  /// No description provided for @gameKitesHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the kites as the wind carries them past.'**
+  String get gameKitesHowTo;
+
+  /// No description provided for @gameSheepName.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheep Hop'**
+  String get gameSheepName;
+
+  /// No description provided for @gameSheepGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Help the sheep jump the fence!'**
+  String get gameSheepGoal;
+
+  /// No description provided for @gameSheepHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a sheep at the fence to make it hop over.'**
+  String get gameSheepHowTo;
+
+  /// No description provided for @gameDucksName.
+  ///
+  /// In en, this message translates to:
+  /// **'Rubber Duck River'**
+  String get gameDucksName;
+
+  /// No description provided for @gameDucksGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Say hi to the floating ducks!'**
+  String get gameDucksGoal;
+
+  /// No description provided for @gameDucksHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the rubber ducks as they bob down the stream.'**
+  String get gameDucksHowTo;
+
+  /// No description provided for @gameCrayonCupsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Crayon Cups'**
+  String get gameCrayonCupsName;
+
+  /// No description provided for @gameCrayonCupsGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort the colours into pots!'**
+  String get gameCrayonCupsGoal;
+
+  /// No description provided for @gameCrayonCupsHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag each thing to the pot of the same colour.'**
+  String get gameCrayonCupsHowTo;
+
+  /// No description provided for @gameRecycleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Recycling Helper'**
+  String get gameRecycleName;
+
+  /// No description provided for @gameRecycleGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Help sort the recycling!'**
+  String get gameRecycleGoal;
+
+  /// No description provided for @gameRecycleHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag paper, plastic and glass into the bin with the same picture.'**
+  String get gameRecycleHowTo;
+
+  /// No description provided for @gameSnacksName.
+  ///
+  /// In en, this message translates to:
+  /// **'Snack Time'**
+  String get gameSnacksName;
+
+  /// No description provided for @gameSnacksGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Feed every pet its snack!'**
+  String get gameSnacksGoal;
+
+  /// No description provided for @gameSnacksHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag each snack to the pet that loves it.'**
+  String get gameSnacksHowTo;
+
+  /// No description provided for @gameSeasonsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer or Winter'**
+  String get gameSeasonsName;
+
+  /// No description provided for @gameSeasonsGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort things for hot and cold days!'**
+  String get gameSeasonsGoal;
+
+  /// No description provided for @gameSeasonsHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag each thing to the sunny side or the snowy side.'**
+  String get gameSeasonsHowTo;
+
+  /// No description provided for @gameDayNightName.
+  ///
+  /// In en, this message translates to:
+  /// **'Day or Night'**
+  String get gameDayNightName;
+
+  /// No description provided for @gameDayNightGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'What belongs in the day or night?'**
+  String get gameDayNightGoal;
+
+  /// No description provided for @gameDayNightHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag each picture to the daytime sky or the night sky.'**
+  String get gameDayNightHowTo;
+
+  /// No description provided for @gameGarageName.
+  ///
+  /// In en, this message translates to:
+  /// **'Park the Cars'**
+  String get gameGarageName;
+
+  /// No description provided for @gameGarageGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Park every car at home!'**
+  String get gameGarageGoal;
+
+  /// No description provided for @gameGarageHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag each car into the garage with the same colour door.'**
+  String get gameGarageHowTo;
+
+  /// No description provided for @gameMailName.
+  ///
+  /// In en, this message translates to:
+  /// **'Little Mail Carrier'**
+  String get gameMailName;
+
+  /// No description provided for @gameMailGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver the letters by shape!'**
+  String get gameMailGoal;
+
+  /// No description provided for @gameMailHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag each letter to the mailbox with the same shape as its stamp.'**
+  String get gameMailHowTo;
+
+  /// No description provided for @gameBigSmallName.
+  ///
+  /// In en, this message translates to:
+  /// **'Big or Small'**
+  String get gameBigSmallName;
+
+  /// No description provided for @gameBigSmallGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort the big and little things!'**
+  String get gameBigSmallGoal;
+
+  /// No description provided for @gameBigSmallHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag big things to the big box and small things to the small box.'**
+  String get gameBigSmallHowTo;
+
+  /// No description provided for @gameShadowName.
+  ///
+  /// In en, this message translates to:
+  /// **'Shadow Match'**
+  String get gameShadowName;
+
+  /// No description provided for @gameShadowGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Match each picture to its shadow!'**
+  String get gameShadowGoal;
+
+  /// No description provided for @gameShadowHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag each picture onto the shadow with the same shape.'**
+  String get gameShadowHowTo;
+
+  /// No description provided for @gameJigsawName.
+  ///
+  /// In en, this message translates to:
+  /// **'Jigsaw Fun'**
+  String get gameJigsawName;
+
+  /// No description provided for @gameJigsawGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the picture back together!'**
+  String get gameJigsawGoal;
+
+  /// No description provided for @gameJigsawHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag each puzzle piece to its place in the frame.'**
+  String get gameJigsawHowTo;
+
+  /// No description provided for @gameSnowmanName.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a Snowman'**
+  String get gameSnowmanName;
+
+  /// No description provided for @gameSnowmanGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a happy snowman!'**
+  String get gameSnowmanGoal;
+
+  /// No description provided for @gameSnowmanHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the snowballs, hat and scarf to their places.'**
+  String get gameSnowmanHowTo;
+
+  /// No description provided for @gameDressBearName.
+  ///
+  /// In en, this message translates to:
+  /// **'Dress the Bear'**
+  String get gameDressBearName;
+
+  /// No description provided for @gameDressBearGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Teddy ready for a walk!'**
+  String get gameDressBearGoal;
+
+  /// No description provided for @gameDressBearHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the hat, glasses, scarf and boots onto the bear.'**
+  String get gameDressBearHowTo;
+
+  /// No description provided for @gamePizzaName.
+  ///
+  /// In en, this message translates to:
+  /// **'Pizza Chef'**
+  String get gamePizzaName;
+
+  /// No description provided for @gamePizzaGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a yummy pizza!'**
+  String get gamePizzaGoal;
+
+  /// No description provided for @gamePizzaHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the toppings onto the pizza to fill every spot.'**
+  String get gamePizzaHowTo;
+
+  /// No description provided for @gameCakeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday Cake'**
+  String get gameCakeName;
+
+  /// No description provided for @gameCakeGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Decorate the birthday cake!'**
+  String get gameCakeGoal;
+
+  /// No description provided for @gameCakeHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the candles onto the cake to light them.'**
+  String get gameCakeHowTo;
+
+  /// No description provided for @gameGardenName.
+  ///
+  /// In en, this message translates to:
+  /// **'Little Gardener'**
+  String get gameGardenName;
+
+  /// No description provided for @gameGardenGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Grow a garden of flowers!'**
+  String get gameGardenGoal;
+
+  /// No description provided for @gameGardenHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the seed packets into the holes to grow flowers.'**
+  String get gameGardenHowTo;
+
+  /// No description provided for @gameShapeFinderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape Finder'**
+  String get gameShapeFinderName;
+
+  /// No description provided for @gameShapeFinderGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn circles, stars and more!'**
+  String get gameShapeFinderGoal;
+
+  /// No description provided for @gameShapeFinderHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the shape you are asked for.'**
+  String get gameShapeFinderHowTo;
+
+  /// No description provided for @gameColorFinderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour Finder'**
+  String get gameColorFinderName;
+
+  /// No description provided for @gameColorFinderGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn the colours!'**
+  String get gameColorFinderGoal;
+
+  /// No description provided for @gameColorFinderHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the paint splat of the colour you are asked for.'**
+  String get gameColorFinderHowTo;
+
+  /// No description provided for @gameAnimalsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal Friends'**
+  String get gameAnimalsName;
+
+  /// No description provided for @gameAnimalsGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet the farm and pet animals!'**
+  String get gameAnimalsGoal;
+
+  /// No description provided for @gameAnimalsHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the animal you are asked to find.'**
+  String get gameAnimalsHowTo;
+
+  /// No description provided for @gameCountName.
+  ///
+  /// In en, this message translates to:
+  /// **'Count with Me'**
+  String get gameCountName;
+
+  /// No description provided for @gameCountGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Count from 1 to 9!'**
+  String get gameCountGoal;
+
+  /// No description provided for @gameCountHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Count the fruit, then tap the right number.'**
+  String get gameCountHowTo;
+
+  /// No description provided for @gameSizesName.
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest and Smallest'**
+  String get gameSizesName;
+
+  /// No description provided for @gameSizesGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot big and small!'**
+  String get gameSizesGoal;
+
+  /// No description provided for @gameSizesHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the biggest or the smallest one, as asked.'**
+  String get gameSizesHowTo;
+
+  /// No description provided for @gameOddOneName.
+  ///
+  /// In en, this message translates to:
+  /// **'Odd One Out'**
+  String get gameOddOneName;
+
+  /// No description provided for @gameOddOneGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the one that is different!'**
+  String get gameOddOneGoal;
+
+  /// No description provided for @gameOddOneHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at all the cards and tap the one that does not match.'**
+  String get gameOddOneHowTo;
+
+  /// No description provided for @gameMemoryName.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory Match'**
+  String get gameMemoryName;
+
+  /// No description provided for @gameMemoryGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the matching animal pairs!'**
+  String get gameMemoryGoal;
+
+  /// No description provided for @gameMemoryHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap two cards to flip them. Find all the pairs!'**
+  String get gameMemoryHowTo;
+
+  /// No description provided for @gameLettersName.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter Hunt'**
+  String get gameLettersName;
+
+  /// No description provided for @gameLettersGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn the ABC!'**
+  String get gameLettersGoal;
+
+  /// No description provided for @gameLettersHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the block with the same letter as the big one.'**
+  String get gameLettersHowTo;
+
+  /// No description provided for @gameNumbersName.
+  ///
+  /// In en, this message translates to:
+  /// **'Number Hunt'**
+  String get gameNumbersName;
+
+  /// No description provided for @gameNumbersGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn the numbers!'**
+  String get gameNumbersGoal;
+
+  /// No description provided for @gameNumbersHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Count the dots and tap the block with that number.'**
+  String get gameNumbersHowTo;
+
+  /// No description provided for @gameWhoseShadowName.
+  ///
+  /// In en, this message translates to:
+  /// **'Whose Shadow?'**
+  String get gameWhoseShadowName;
+
+  /// No description provided for @gameWhoseShadowGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Which shadow belongs to who?'**
+  String get gameWhoseShadowGoal;
+
+  /// No description provided for @gameWhoseShadowHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the animal and tap its shadow.'**
+  String get gameWhoseShadowHowTo;
+
+  /// No description provided for @gameColorMixName.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour Mixing'**
+  String get gameColorMixName;
+
+  /// No description provided for @gameColorMixGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'See what colours make!'**
+  String get gameColorMixGoal;
+
+  /// No description provided for @gameColorMixHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Two paints mix together. Tap the colour they make.'**
+  String get gameColorMixHowTo;
+
+  /// No description provided for @gameFeelingsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Feelings Faces'**
+  String get gameFeelingsName;
+
+  /// No description provided for @gameFeelingsGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn happy, sad and more!'**
+  String get gameFeelingsGoal;
+
+  /// No description provided for @gameFeelingsHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the face that shows the feeling you are asked for.'**
+  String get gameFeelingsHowTo;
+
+  /// No description provided for @gameMoreLessName.
+  ///
+  /// In en, this message translates to:
+  /// **'More or Less'**
+  String get gameMoreLessName;
+
+  /// No description provided for @gameMoreLessGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Which has more? Which has fewer?'**
+  String get gameMoreLessGoal;
+
+  /// No description provided for @gameMoreLessHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at both plates and tap the one you are asked for.'**
+  String get gameMoreLessHowTo;
+
+  /// No description provided for @gameFruitsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Yummy Fruits'**
+  String get gameFruitsName;
+
+  /// No description provided for @gameFruitsGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn the names of fruits!'**
+  String get gameFruitsGoal;
+
+  /// No description provided for @gameFruitsHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the fruit you are asked to find.'**
+  String get gameFruitsHowTo;
+
+  /// No description provided for @gameWhatNextName.
+  ///
+  /// In en, this message translates to:
+  /// **'What Comes Next?'**
+  String get gameWhatNextName;
+
+  /// No description provided for @gameWhatNextGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the pattern!'**
+  String get gameWhatNextGoal;
+
+  /// No description provided for @gameWhatNextHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the pattern and tap the shape that comes next.'**
+  String get gameWhatNextHowTo;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -1679,8 +2786,7 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'es', 'fr', 'hi'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'es', 'fr', 'hi'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

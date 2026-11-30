@@ -191,7 +191,7 @@ class PearlDiverScene extends GameScene {
       c,
       'seabird-${_birdHappy > 0}',
       Offset(_birdX, surface - 12 + bob),
-      (c) => Critters.seabird(c, happy: true),
+      Critters.seabird,
       sx: _birdDir > 0 ? 1 : -1,
     );
     // Pearls collected, shown inside the jar.
@@ -245,7 +245,7 @@ final pearlDiverGame = GameDefinition(
   create: PearlDiverScene.new,
   thumbnail: (c, s) {
     Thumb.scene(c, s, Ink.tint(Ink.blue, 0.55));
-    Thumb.put(c, s, 0.75, 0.2, (c) => Critters.seabird(c), scale: 0.7);
+    Thumb.put(c, s, 0.75, 0.2, Critters.seabird, scale: 0.7);
     Thumb.put(c, s, 0.35, 0.72, (c) {
       Props.clamBottom(c, Ink.purple);
       Props.pearl(c, 9);

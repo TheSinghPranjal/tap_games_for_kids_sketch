@@ -88,7 +88,7 @@ class Critters {
         ..close();
       Pen.shape(c, wing, fill: Ink.navySoft, seed: 5, width: 2);
     }
-    Pen.shape(c, Pen.oval(const Offset(0, 4), 24, 32), fill: Ink.navySoft, cross: true, seed: 1);
+    Pen.shape(c, Pen.oval(const Offset(0, 4), 24, 32), fill: Ink.navySoft, cross: true);
     Pen.shape(
       c,
       Pen.oval(const Offset(0, 10), 16, 22),
@@ -359,7 +359,7 @@ class Critters {
   static void crab(Canvas c, {int seed = 1}) {
     for (final s in [-1.0, 1.0]) {
       for (var i = 0; i < 3; i++) {
-        Pen.line(c, Offset(s * 10, 2.0 + i * 4), Offset(s * 20, 6.0 + i * 5), ink: Ink.coral, width: 2.2);
+        Pen.line(c, Offset(s * 10, 2.0 + i * 4), Offset(s * 20, 6.0 + i * 5), ink: Ink.coral);
       }
       Pen.line(c, Offset(s * 12, -4), Offset(s * 20, -12), ink: Ink.coral, width: 2.4);
       final claw = Path.combine(
@@ -388,7 +388,6 @@ class Critters {
       fill: Ink.white,
       solid: true,
       hatch: Ink.sky.withValues(alpha: 0.5),
-      seed: 1,
     );
     final wing = Path()
       ..moveTo(-16, 0)
@@ -463,7 +462,6 @@ class Critters {
           ..quadraticBezierTo(x - 6, 6 + len * 0.35, x, 6 + len * 0.65)
           ..quadraticBezierTo(x + 6, 6 + len * 0.85, x - 1, 6 + len),
         ink: Ink.shade(color, 0.2),
-        width: 2.2,
         seed: seed + i,
         amp: 0.5,
       );
@@ -497,9 +495,9 @@ class Critters {
         seed: 7,
         width: 2,
       );
-      Pen.line(c, Offset(s * 8, 40), Offset(s * 11, 54), width: 6, ink: Ink.navy);
+      Pen.line(c, Offset(s * 8, 40), Offset(s * 11, 54), width: 6);
       Pen.line(c, Offset(s * 8, 40), Offset(s * 11, 54), width: 3.4, ink: Ink.yellow);
-      Pen.line(c, Offset(s * 15, 18), Offset(s * 30, 8), width: 6, ink: Ink.navy);
+      Pen.line(c, Offset(s * 15, 18), Offset(s * 30, 8), width: 6);
       Pen.line(c, Offset(s * 15, 18), Offset(s * 30, 8), width: 3.4, ink: Ink.yellow);
     }
     Pen.shape(
@@ -548,7 +546,7 @@ class Critters {
         width: 2,
       );
     }
-    Pen.shape(c, Pen.oval(const Offset(0, 4), 24, 18), fill: Ink.mint, solid: true, hatch: Ink.leaf, seed: 1);
+    Pen.shape(c, Pen.oval(const Offset(0, 4), 24, 18), fill: Ink.mint, solid: true, hatch: Ink.leaf);
     Pen.shape(
       c,
       Pen.oval(const Offset(0, 10), 14, 9),
@@ -607,7 +605,7 @@ class Critters {
         ..close();
       Pen.shape(c, horn, fill: Ink.cream, solid: true, hatch: Ink.sand, seed: 6, width: 2);
     }
-    Pen.shape(c, fuzz(Offset.zero, 70, 60, tufts: 22, depth: 6), fill: fur, cross: true, seed: 1, width: 2.6);
+    Pen.shape(c, fuzz(Offset.zero, 70, 60, tufts: 22, depth: 6), fill: fur, cross: true, width: 2.6);
     Pen.shape(
       c,
       fuzz(const Offset(0, 32), 38, 24, tufts: 14, depth: 3),
@@ -627,7 +625,7 @@ class Critters {
     void closedEye(double x) =>
         c.drawArc(Rect.fromCenter(center: Offset(x, eyeY), width: 26, height: 16), 0.2, math.pi - 0.4, false, ink);
     void openEye(double x, double r) {
-      Pen.shape(c, Pen.circle(Offset(x, eyeY), r), fill: Ink.white, solid: true, width: 2.2, doubleLine: false);
+      Pen.shape(c, Pen.circle(Offset(x, eyeY), r), fill: Ink.white, solid: true, doubleLine: false);
       Pen.dot(c, Offset(x, eyeY + 1), r * 0.5, Ink.pencil);
       Pen.dot(c, Offset(x - r * 0.2, eyeY - r * 0.2), r * 0.18, Ink.white);
     }
@@ -641,7 +639,7 @@ class Critters {
         openEye(24, 9);
         // Half-closed lid over the peeking eye.
         c.drawArc(
-          Rect.fromCenter(center: Offset(24, eyeY), width: 22, height: 22),
+          Rect.fromCenter(center: const Offset(24, eyeY), width: 22, height: 22),
           math.pi,
           math.pi,
           true,
@@ -691,7 +689,7 @@ class Critters {
       c.drawLine(Offset(x, -100), Offset(x + 24, -20), stripe);
     }
     c.restore();
-    Pen.stroke(c, cap, width: 2.2, seed: 8);
+    Pen.stroke(c, cap, seed: 8);
     Pen.shape(
       c,
       fuzz(const Offset(78, -20), 9, 9, tufts: 8, depth: 2),
@@ -740,7 +738,6 @@ class Critters {
       fill: color,
       solid: true,
       hatch: Ink.shade(color, 0.15),
-      seed: 1,
     );
     final surprised = mood == Mood.wow;
     void eye(Offset o, double r) {

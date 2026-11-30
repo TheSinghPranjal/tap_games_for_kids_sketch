@@ -184,7 +184,7 @@ class Props {
         c,
         Offset(spots.nextDouble() * 26 - 13, spots.nextDouble() * 34 - 18),
         2 + spots.nextDouble() * 1.5,
-        Ink.shade(color, 0.25).withValues(alpha: 0.5),
+        Ink.shade(color).withValues(alpha: 0.5),
       );
     }
     final cr = Pen.inkPaint(Ink.navy, 2);
@@ -235,7 +235,6 @@ class Props {
       fill: Ink.white,
       solid: true,
       hatch: Ink.sky.withValues(alpha: 0.4),
-      seed: 1,
     );
     Pen.shape(c, Pen.rrect(const Rect.fromLTWH(-14, -36, 28, 22), 3), width: 2, seed: 2, ink: color);
   }
@@ -263,7 +262,7 @@ class Props {
 
   static void chest({required Canvas c, bool open = false, double lift = 0}) {
     final body = Pen.rrect(const Rect.fromLTWH(-34, -6, 68, 36), 5);
-    Pen.shape(c, body, fill: Ink.brown, seed: 1);
+    Pen.shape(c, body, fill: Ink.brown);
     for (final x in [-20.0, 20.0]) {
       Pen.line(c, Offset(x, -6), Offset(x, 30), ink: Ink.gold, width: 3.4);
     }
@@ -353,7 +352,7 @@ class Props {
     c.clipPath(body);
     c.drawRect(const Rect.fromLTWH(-14, -34, 28, 14), Pen.fillPaint(color));
     c.restore();
-    Pen.stroke(c, body, width: 2.2, seed: seed);
+    Pen.stroke(c, body, seed: seed);
     Pen.shape(
       c,
       Pen.circle(const Offset(0, -4), 6.5),
@@ -442,10 +441,10 @@ class Props {
       hatchAngle: 0,
       seed: seed,
     );
-    final edge = Pen.inkPaint(Ink.shade(Ink.brown, 0.25), 3);
+    final edge = Pen.inkPaint(Ink.shade(Ink.brown), 3);
     c.drawRect(
       Rect.fromCenter(center: Offset.zero, width: w - 16, height: w - 16),
-      Pen.inkPaint(Ink.shade(Ink.brown, 0.25), 2),
+      Pen.inkPaint(Ink.shade(Ink.brown), 2),
     );
     c.drawLine(Offset(-h + 8, -h + 8), Offset(h - 8, h - 8), edge);
     c.drawLine(Offset(h - 8, -h + 8), Offset(-h + 8, h - 8), edge);
@@ -502,7 +501,6 @@ class Props {
       solid: true,
       hatch: Ink.navySoft.withValues(alpha: 0.4),
       seed: 3,
-      width: 2.2,
     );
   }
 
@@ -513,7 +511,7 @@ class Props {
     c.save();
     c.translate(4, -20);
     c.rotate(-0.5);
-    Nature.leaf(c, 14, color: Ink.mint, width: 0.45);
+    Nature.leaf(c, 14, width: 0.45);
     c.restore();
     final body = Path()
       ..moveTo(0, -12)
@@ -560,7 +558,7 @@ class Props {
     c.save();
     c.translate(1, -16);
     c.rotate(-0.4);
-    Nature.leaf(c, 14, color: Ink.mint, width: 0.45);
+    Nature.leaf(c, 14, width: 0.45);
     c.restore();
     Pen.twinkle(c, const Offset(-8, -4), 4, Ink.white);
     Pen.face(c, const Offset(0, 5), 16);
@@ -597,7 +595,7 @@ class Props {
   /// TinyThink's pencil mascot. [cheer] raises both arms in a hooray.
   static void mascot(Canvas c, {Mood mood = Mood.happy, bool cheer = false}) {
     final body = Pen.rrect(const Rect.fromLTWH(-16, -26, 32, 46), 6);
-    Pen.shape(c, body, fill: Ink.yellow, solid: true, hatch: Ink.gold, seed: 1);
+    Pen.shape(c, body, fill: Ink.yellow, solid: true, hatch: Ink.gold);
     Pen.shape(c, Pen.rrect(const Rect.fromLTWH(-16, -36, 32, 12), 4), fill: Ink.pink, solid: true, seed: 2);
     final tip = Pen.poly(const [Offset(-16, 20), Offset(16, 20), Offset(0, 42)]);
     Pen.shape(c, tip, fill: Ink.sand, solid: true, seed: 3);
@@ -637,24 +635,24 @@ class Props {
       Pen.shape(c, Pen.circle(Offset(dx, -24), 7), fill: Ink.brown, seed: 3, width: 1.8);
     }
     Pen.shape(c, Pen.oval(const Offset(0, 10), 15, 14), fill: Ink.brown, seed: 2);
-    Pen.shape(c, Pen.circle(const Offset(0, -14), 14), fill: Ink.brown, seed: 1);
+    Pen.shape(c, Pen.circle(const Offset(0, -14), 14), fill: Ink.brown);
     Pen.shape(c, Pen.oval(const Offset(0, -9), 6, 4.5), fill: Ink.cream, solid: true, width: 1.4);
     Pen.face(c, const Offset(0, -15), 20);
   }
 
   static void toyBall(Canvas c) {
-    Pen.shape(c, Pen.circle(Offset.zero, 15), fill: Ink.white, solid: true, seed: 1);
+    Pen.shape(c, Pen.circle(Offset.zero, 15), fill: Ink.white, solid: true);
     c.save();
     c.clipPath(Pen.circle(Offset.zero, 15));
     c.drawRect(const Rect.fromLTWH(-16, -16, 32, 10), Pen.fillPaint(Ink.coral));
     c.drawRect(const Rect.fromLTWH(-16, 6, 32, 10), Pen.fillPaint(Ink.blue));
     c.restore();
-    Pen.stroke(c, Pen.circle(Offset.zero, 15), width: 2.2, seed: 1);
+    Pen.stroke(c, Pen.circle(Offset.zero, 15));
   }
 
   static void block(Canvas c, Color color, String letter) {
     Pen.shape(c, Pen.rrect(const Rect.fromLTWH(-15, -15, 30, 30), 3), fill: color, seed: 4);
-    Pen.text(c, letter, Offset.zero, size: 18, color: Ink.navy);
+    Pen.text(c, letter, Offset.zero);
   }
 
   static void toyCar(Canvas c) {
@@ -692,7 +690,7 @@ class Props {
       ..close();
     Pen.shape(c, p, fill: color, seed: 4);
     for (final y in [-15.0, -10.0]) {
-      Pen.line(c, Offset(-8, y), Offset(8, y), ink: Ink.white, width: 2.2);
+      Pen.line(c, Offset(-8, y), Offset(8, y), ink: Ink.white);
     }
   }
 
