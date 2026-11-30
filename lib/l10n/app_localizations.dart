@@ -105,7 +105,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'TinyThink'**
+  /// **'Tap & Drag Games : Kids'**
   String get appTitle;
 
   /// First line of the colourful title sign. Each word gets its own colour.

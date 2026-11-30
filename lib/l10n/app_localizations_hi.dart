@@ -9,7 +9,7 @@ class AppLocalizationsHi extends AppLocalizations {
   AppLocalizationsHi([String locale = 'hi']) : super(locale);
 
   @override
-  String get appTitle => 'TinyThink';
+  String get appTitle => 'Tap & Drag Games : Kids';
 
   @override
   String get homeTitleLine1 => 'टैप और ड्रैग';

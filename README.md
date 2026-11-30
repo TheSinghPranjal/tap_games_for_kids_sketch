@@ -1,4 +1,4 @@
-# TinyThink — Tap & Drag Games
+# Tap & Drag Games : Kids
 
 17 hand-drawn, notebook-doodle 2D mini-games for kids, built with Flutter
 `CustomPainter` (no image assets, no 3D).
