@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' hide Ink;
 import 'package:flutter/services.dart';
 
@@ -14,6 +15,8 @@ import 'screens/splash_screen.dart';
 import 'ui/sketch_theme.dart';
 
 Future<void> main() async {
+  // debugPrint is not stripped from release builds; keep device logs clean.
+  if (kReleaseMode) debugPrint = (String? message, {int? wrapWidth}) {};
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 

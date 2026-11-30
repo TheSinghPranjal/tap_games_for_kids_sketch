@@ -43,3 +43,38 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# ---- Secrets & signing (never commit) ----
+# Android signing
+*.jks
+*.keystore
+key.properties
+**/android/key.properties
+# iOS / Apple signing
+*.p12
+*.p8
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+ExportOptions.plist
+**/fastlane/report.xml
+**/fastlane/Preview.html
+**/fastlane/screenshots
+**/fastlane/test_output
+# Environment / service config
+.env
+.env.*
+*.env
+google-services.json
+GoogleService-Info.plist
+firebase_app_id_file.json
+# Play / App Store service account keys
+*service-account*.json
+*-credentials.json
+# Release obfuscation symbols (keep a private backup; needed to read crash traces)
+/build/symbols/
+/symbols/
+*.aab
+*.apk
+*.ipa
