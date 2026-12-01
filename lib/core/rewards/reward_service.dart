@@ -92,8 +92,9 @@ class RewardService extends ChangeNotifier {
   Future<void> init() async {
     final doc = await _store.load();
     if (doc != null) _state = RewardState.fromJson(doc);
-    // Rounds left active by a crash or a killed app still count as used;
-    // gems already earned in them are kept.
+    // Rounds left active by a crash or a killed app are closed. They count as
+    // a play only if they had already reached the one-minute mark (recorded
+    // by recordPlayTime); gems already earned in them are kept.
     final orphaned = _state.rounds.values.where((r) => r.status == RoundStatus.active).toList();
     if (orphaned.isNotEmpty) {
       await _mutate(() {
@@ -124,12 +125,23 @@ class RewardService extends ChangeNotifier {
 
   int freePlaysUsed(String gameId) => _statsFor(gameId)?.freePlaysUsed ?? 0;
 
+  /// Plays left today. Only rounds played for at least
+  /// [RewardRules.secondsToCountPlay] seconds use one up.
   int getRemainingFreePlays(String gameId) =>
       (RewardRules.freePlaysPerDay - freePlaysUsed(gameId)).clamp(0, RewardRules.freePlaysPerDay);
 
+  /// Rounds of [gameId] started today and still being played. They hold a
+  /// play until they end, so starting many at once cannot beat the limit.
+  int _inProgress(String gameId) {
+    final d = today();
+    return _state.rounds.values
+        .where((r) => r.gameId == gameId && r.localDate == d && r.status == RoundStatus.active && !r.counted)
+        .length;
+  }
+
   StartEligibility canStartGame(String gameId) {
     if (!_isEnabled(gameId)) return StartEligibility.disabled;
-    if (getRemainingFreePlays(gameId) > 0) return StartEligibility.free;
+    if (getRemainingFreePlays(gameId) - _inProgress(gameId) > 0) return StartEligibility.free;
     return _isPremium() ? StartEligibility.premium : StartEligibility.dailyLimit;
   }
 
@@ -160,9 +172,11 @@ class RewardService extends ChangeNotifier {
 
   // -------------------------------------------------------------- mutations
 
-  /// Starts a round. Each game allows [RewardRules.freePlaysPerDay] rounds a
-  /// day; after that only premium players can start more. Repeating a
-  /// [requestId] returns the same round instead of starting another.
+  /// Starts a round. Each game allows [RewardRules.freePlaysPerDay] counted
+  /// rounds a day; after that only premium players can start more. Starting
+  /// does not use a play up: [recordPlayTime] / [completeGame] do, once the
+  /// round has been played for [RewardRules.secondsToCountPlay] seconds.
+  /// Repeating a [requestId] returns the same round instead of another.
   Future<StartResult> startGame(String gameId, {required String requestId}) {
     return _synchronized(() async {
       final existing = _state.startRequests[requestId];
@@ -184,10 +198,6 @@ class RewardService extends ChangeNotifier {
           final now = _clock();
           final date = today();
           _state.lastSeenDate = date;
-          final stats = _state.daily.putIfAbsent(
-            '$date|$gameId',
-            () => DailyGameStats(gameId: gameId, localDate: date),
-          );
           final round = GameRound(
             roundId: _id('round'),
             playerId: playerId,
@@ -196,11 +206,6 @@ class RewardService extends ChangeNotifier {
             entryType: premium ? EntryType.premium : EntryType.free,
             localDate: date,
           );
-          if (premium) {
-            stats.paidPlaysUsed++;
-          } else {
-            stats.freePlaysUsed++;
-          }
           _state.rounds[round.roundId] = round;
           _state.startRequests[requestId] = round.roundId;
           return round;
@@ -257,7 +262,26 @@ class RewardService extends ChangeNotifier {
   /// Finishes a round. Idempotent: completing again returns the stored
   /// summary without granting anything new. The service's own tally is
   /// authoritative; [finalScore] is only a consistency hint.
-  Future<RoundSummary?> completeGame(String gameId, String roundId, int finalScore) {
+  /// Counts [roundId] as one of the day's plays once [playedSeconds] reaches
+  /// [RewardRules.secondsToCountPlay]. Called while playing, so a round
+  /// still counts if the app is closed after the first minute.
+  Future<void> recordPlayTime(String gameId, String roundId, double playedSeconds) {
+    return _synchronized(() async {
+      final r = _state.rounds[roundId];
+      if (r == null || r.gameId != gameId || r.counted || r.status != RoundStatus.active) return;
+      if (playedSeconds < RewardRules.secondsToCountPlay) return;
+      try {
+        await _mutate(() => _count(r));
+      } catch (e) {
+        debugPrint('recordPlayTime failed: $e');
+      }
+    });
+  }
+
+  /// Ends a round. It uses up one of the day's plays only if it was played
+  /// for at least [RewardRules.secondsToCountPlay] seconds ([playedSeconds],
+  /// pauses excluded); a round quit sooner is free.
+  Future<RoundSummary?> completeGame(String gameId, String roundId, int finalScore, {required double playedSeconds}) {
     return _synchronized(() async {
       final r = _state.rounds[roundId];
       if (r == null || r.gameId != gameId) return null;
@@ -277,6 +301,7 @@ class RewardService extends ChangeNotifier {
             );
             stats.totalScore += r.score;
             stats.totalRoundsCompleted++;
+            if (playedSeconds >= RewardRules.secondsToCountPlay) _count(r);
           });
         } catch (e) {
           debugPrint('completeGame failed: $e');
@@ -306,6 +331,17 @@ class RewardService extends ChangeNotifier {
   }
 
   // ---------------------------------------------------------------- helpers
+
+  /// Marks [r] as one of its day's plays (free or premium). Idempotent.
+  void _count(GameRound r) {
+    if (r.counted) return;
+    r.counted = true;
+    final stats = _state.daily.putIfAbsent(
+      '${r.localDate}|${r.gameId}',
+      () => DailyGameStats(gameId: r.gameId, localDate: r.localDate),
+    );
+    r.entryType == EntryType.premium ? stats.paidPlaysUsed++ : stats.freePlaysUsed++;
+  }
 
   int _grantMilestones(GameRound r) {
     final due = RewardRules.gemsForScore(r.score) - r.gemsEarned;

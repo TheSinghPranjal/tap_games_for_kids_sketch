@@ -83,7 +83,7 @@
   "htpStarsTitle": "Estrellas y gemas",
   "htpStarsBody": "Cada buen movimiento te da estrellas. ¡Cada {points} estrellas se convierten en 1 gema!",
   "htpFreeTitle": "Partidas gratis",
-  "htpFreeBody": "Cada juego se puede jugar {count} veces al día. ¡Vuelve mañana para jugar más!",
+  "htpFreeBody": "Cada juego se puede jugar {count} veces al día. Una partida cuenta cuando juegas 1 minuto. ¡Vuelve mañana para jugar más!",
   "htpFavTitle": "Guarda favoritos",
   "htpFavBody": "Toca el corazón de un juego para encontrarlo rápido en Favoritos.",
   "htpNext": "Siguiente",
@@ -439,5 +439,6 @@
   "gameWhatNextHowTo": "Mira la serie y toca la forma que va después.",
   "dailyLimitTitle": "¡Ya jugaste hoy!",
   "dailyLimitBody": "Hoy jugaste a este juego {count} veces. ¡Vuelve mañana para jugar otra vez!",
-  "premiumUnlimited": "Premium: ¡juega todo lo que quieras!"
+  "premiumUnlimited": "Premium: ¡juega todo lo que quieras!",
+  "playCountsAfterMinute": "Una partida cuenta tras 1 minuto de juego."
 }

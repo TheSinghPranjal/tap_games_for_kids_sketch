@@ -204,6 +204,8 @@ class _IntroScreenState extends State<IntroScreen> with SingleTickerProviderStat
                           style: Txt.small.soft(context),
                           textAlign: TextAlign.center,
                         ),
+                        if (eligibility == StartEligibility.free)
+                          Text(l.playCountsAfterMinute, style: Txt.small.soft(context), textAlign: TextAlign.center),
                         const SizedBox(height: 18),
                         SizedBox(
                           width: 260,

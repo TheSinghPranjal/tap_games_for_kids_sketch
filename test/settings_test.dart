@@ -60,7 +60,10 @@ void main() {
     });
 
     test('reads and writes only through its SettingsStore', () async {
-      final store = MemorySettingsStore({'settings.language': 'hi', 'settings.favorites': <String>['pond_fish']});
+      final store = MemorySettingsStore({
+        'settings.language': 'hi',
+        'settings.favorites': <String>['pond_fish'],
+      });
       final s = AppSettings(store: store);
       await s.load();
       expect(s.languageCode, 'hi');

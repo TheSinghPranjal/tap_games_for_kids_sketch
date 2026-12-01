@@ -24,6 +24,13 @@ void main() {
     return r.round!;
   }
 
+  /// Starts and finishes a full one-minute round, which uses up a daily play.
+  Future<GameRound> play(RewardService s, String game) async {
+    final r = await start(s, game);
+    await s.completeGame(game, r.roundId, 0, playedSeconds: 60);
+    return r;
+  }
+
   setUp(() async {
     store = MemoryRewardStore();
     now = DateTime(2026, 10, 28, 10);
@@ -48,7 +55,7 @@ void main() {
           await s.awardScore('pond', r.roundId, p, eventId: 'e${i++}');
           left -= p;
         }
-        final sum = await s.completeGame('pond', r.roundId, entry.key);
+        final sum = await s.completeGame('pond', r.roundId, entry.key, playedSeconds: 60);
         expect(sum!.score, entry.key);
         expect(sum.gemsEarned, entry.value);
         expect(s.getGemBalance(), entry.value);
@@ -108,7 +115,7 @@ void main() {
       await s.grantGems(10);
       expect(s.getRemainingFreePlays('pond'), 3);
       for (var i = 0; i < 3; i++) {
-        final r = await start(s, 'pond');
+        final r = await play(s, 'pond');
         expect(r.entryType, EntryType.free);
       }
       expect(s.getRemainingFreePlays('pond'), 0);
@@ -123,10 +130,10 @@ void main() {
       final s = make();
       await s.init();
       for (var i = 0; i < 3; i++) {
-        await start(s, 'pond');
+        await play(s, 'pond');
       }
       expect(s.canStartGame('butterfly'), StartEligibility.free);
-      expect((await start(s, 'butterfly')).entryType, EntryType.free);
+      expect((await play(s, 'butterfly')).entryType, EntryType.free);
     });
 
     test('premium has no daily limit and never spends gems', () async {
@@ -135,11 +142,11 @@ void main() {
       await s.init();
       await s.grantGems(2);
       for (var i = 0; i < 3; i++) {
-        expect((await start(s, 'pond')).entryType, EntryType.free, reason: 'free rounds are used first');
+        expect((await play(s, 'pond')).entryType, EntryType.free, reason: 'free rounds are used first');
       }
       expect(s.canStartGame('pond'), StartEligibility.premium);
       for (var i = 0; i < 7; i++) {
-        expect((await start(s, 'pond')).entryType, EntryType.premium);
+        expect((await play(s, 'pond')).entryType, EntryType.premium);
       }
       expect(s.getDailyPlayStats()['pond']!.paidPlaysUsed, 7);
       expect(s.getGemBalance(), 2);
@@ -150,7 +157,7 @@ void main() {
       final s = make();
       await s.init();
       for (var i = 0; i < 4; i++) {
-        await start(s, 'pond');
+        await play(s, 'pond');
       }
       premium = false;
       expect(s.canStartGame('pond'), StartEligibility.dailyLimit);
@@ -163,7 +170,7 @@ void main() {
       final results = await Future.wait([for (var i = 0; i < 5; i++) s.startGame('pond', requestId: 'same-tap')]);
       expect(results.every((r) => r.started), isTrue);
       expect(results.map((r) => r.round!.roundId).toSet(), hasLength(1));
-      expect(s.getRemainingFreePlays('pond'), 2);
+      expect(s.getRemainingFreePlays('pond'), 3, reason: 'starting alone never uses a play');
     });
 
     test('concurrent starts with different requests never exceed the limit', () async {
@@ -193,25 +200,64 @@ void main() {
     });
   });
 
-  group('Rule E: no refunds', () {
-    test('quitting a round early still counts it as played', () async {
+  group('Rule E: a play counts only after one minute', () {
+    test('quitting before a minute does not use up a play', () async {
       final s = make();
       await s.init();
       final r = await start(s, 'pond');
-      await s.completeGame('pond', r.roundId, 0);
+      await s.completeGame('pond', r.roundId, 0, playedSeconds: 59);
+      expect(s.getRemainingFreePlays('pond'), 3);
+      expect(s.round(r.roundId)!.counted, isFalse);
+      expect(s.canStartGame('pond'), StartEligibility.free);
+    });
+
+    test('a full minute uses up exactly one play', () async {
+      final s = make();
+      await s.init();
+      final r = await start(s, 'pond');
+      await s.completeGame('pond', r.roundId, 0, playedSeconds: 60);
+      await s.completeGame('pond', r.roundId, 0, playedSeconds: 60);
       expect(s.getRemainingFreePlays('pond'), 2);
     });
 
-    test('a round left active by a crash is abandoned on restart but keeps gems', () async {
+    test('reaching a minute counts at once, even if the app is closed after', () async {
+      var s = make();
+      await s.init();
+      final r = await start(s, 'pond');
+      await s.recordPlayTime('pond', r.roundId, 30);
+      expect(s.getRemainingFreePlays('pond'), 3);
+      await s.recordPlayTime('pond', r.roundId, 60);
+      expect(s.getRemainingFreePlays('pond'), 2);
+      await s.recordPlayTime('pond', r.roundId, 70);
+      await s.completeGame('pond', r.roundId, 0, playedSeconds: 75);
+      expect(s.getRemainingFreePlays('pond'), 2, reason: 'never counted twice');
+      s = make();
+      await s.init();
+      expect(s.getRemainingFreePlays('pond'), 2);
+    });
+
+    test('a round in progress holds a play, so the limit cannot be beaten', () async {
+      final s = make();
+      await s.init();
+      await play(s, 'pond');
+      await play(s, 'pond');
+      final third = await start(s, 'pond');
+      expect(s.canStartGame('pond'), StartEligibility.dailyLimit);
+      await s.completeGame('pond', third.roundId, 0, playedSeconds: 20); // quit early
+      expect(s.canStartGame('pond'), StartEligibility.free);
+      expect(s.getRemainingFreePlays('pond'), 1);
+    });
+
+    test('a crash before a minute does not use a play; gems are kept', () async {
       var s = make();
       await s.init();
       final r = await start(s, 'pond');
       await s.awardScore('pond', r.roundId, 25, eventId: 'a');
-      // App killed here. Relaunch:
+      // App killed here, 30 seconds in. Relaunch:
       s = make();
       await s.init();
       expect(s.getGemBalance(), 1);
-      expect(s.getRemainingFreePlays('pond'), 2);
+      expect(s.getRemainingFreePlays('pond'), 3);
       expect(s.round(r.roundId)!.status, RoundStatus.abandoned);
       final late = await s.awardScore('pond', r.roundId, 20, eventId: 'b');
       expect(late.accepted, isFalse);
@@ -224,8 +270,9 @@ void main() {
       await s.init();
       final r = await start(s, 'pond');
       await s.awardScore('pond', r.roundId, 40, eventId: 'a');
-      await start(s, 'pond');
-      await start(s, 'pond');
+      await s.completeGame('pond', r.roundId, 40, playedSeconds: 60);
+      await play(s, 'pond');
+      await play(s, 'pond');
       expect(s.getRemainingFreePlays('pond'), 0);
 
       now = DateTime(2026, 10, 28, 23, 59, 59);
@@ -238,8 +285,8 @@ void main() {
     test('restart on the same day does not reset counts', () async {
       var s = make();
       await s.init();
-      await start(s, 'pond');
-      await start(s, 'pond');
+      await play(s, 'pond');
+      await play(s, 'pond');
       s = make();
       await s.init();
       expect(s.getRemainingFreePlays('pond'), 1);
@@ -249,7 +296,7 @@ void main() {
       final s = make();
       await s.init();
       for (var i = 0; i < 3; i++) {
-        await start(s, 'pond');
+        await play(s, 'pond');
       }
       now = DateTime(2026, 10, 27, 12);
       expect(s.today(), '2026-10-28');
@@ -263,8 +310,8 @@ void main() {
       await s.init();
       final r = await start(s, 'pond');
       await s.awardScore('pond', r.roundId, 45, eventId: 'a');
-      final a = await s.completeGame('pond', r.roundId, 45);
-      final b = await s.completeGame('pond', r.roundId, 45);
+      final a = await s.completeGame('pond', r.roundId, 45, playedSeconds: 60);
+      final b = await s.completeGame('pond', r.roundId, 45, playedSeconds: 60);
       expect(a!.gemsEarned, 2);
       expect(b!.gemsEarned, 2);
       expect(s.getGemBalance(), 2);
@@ -275,8 +322,7 @@ void main() {
     test('scores after completion are rejected', () async {
       final s = make();
       await s.init();
-      final r = await start(s, 'pond');
-      await s.completeGame('pond', r.roundId, 0);
+      final r = await play(s, 'pond');
       final late = await s.awardScore('pond', r.roundId, 20, eventId: 'x');
       expect(late.accepted, isFalse);
       expect(s.getGemBalance(), 0);
@@ -288,7 +334,7 @@ void main() {
       final r = await start(s, 'pond');
       await s.awardScore('pond', r.roundId, 30, eventId: 'a');
       await s.awardScore('pond', r.roundId, 30, eventId: 'b');
-      await s.completeGame('pond', r.roundId, 60);
+      await s.completeGame('pond', r.roundId, 60, playedSeconds: 60);
       s = make();
       await s.init();
       expect(s.getGemBalance(), 3);

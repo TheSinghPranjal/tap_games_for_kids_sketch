@@ -58,6 +58,14 @@ void main() {
     }
   }
 
+  /// Plays [n] full one-minute rounds of Pond Fish Catch behind the scenes.
+  Future<void> usePlays(int n) async {
+    for (var i = 0; i < n; i++) {
+      final r = await rewards.startGame('pond_fish_catch', requestId: 'pre-$i');
+      await rewards.completeGame('pond_fish_catch', r.round!.roundId, 0, playedSeconds: 60);
+    }
+  }
+
   Future<void> openPond(WidgetTester tester) async {
     await tester.tap(find.text('Pond Fish Catch'));
     await settle(tester);
@@ -94,7 +102,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.byType(PlayScreen), findsOneWidget);
-    expect(rewards.freePlaysUsed('pond_fish_catch'), 1);
+    expect(rewards.freePlaysUsed('pond_fish_catch'), 0, reason: 'a play counts after one minute, not at Start');
 
     // Play out the 60 second round.
     // Frames are clamped to 50ms of game time each, so step in real frames.
@@ -105,17 +113,32 @@ void main() {
     expect(find.text('Games'), findsOneWidget);
     expect(rewards.getDailyPlayStats()['pond_fish_catch']!.totalRoundsCompleted, 1);
 
+    expect(rewards.freePlaysUsed('pond_fish_catch'), 1);
     await tester.tap(find.text('Games'));
     await settle(tester);
     expect(dots(2), findsOneWidget);
   });
 
+  testWidgets('leaving a round before one minute does not use up a play', (tester) async {
+    await pumpApp(tester);
+    await openPond(tester);
+    await tester.tap(find.text('Start'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(PlayScreen), findsOneWidget);
+    for (var i = 0; i < 600; i++) {
+      await tester.pump(const Duration(milliseconds: 50)); // 30 seconds of play
+    }
+    Navigator.of(tester.element(find.byType(PlayScreen))).pop();
+    await settle(tester);
+    expect(rewards.freePlaysUsed('pond_fish_catch'), 0);
+    expect(rewards.canStartGame('pond_fish_catch'), StartEligibility.free);
+  });
+
   testWidgets('after three rounds the game asks to come back tomorrow, even with gems', (tester) async {
     await pumpApp(tester);
     await rewards.grantGems(5);
-    for (var i = 0; i < 3; i++) {
-      await rewards.startGame('pond_fish_catch', requestId: 'pre-$i');
-    }
+    await usePlays(3);
     await tester.pump();
     expect(dots(0), findsOneWidget, reason: 'the hub card shows no rounds left');
     await openPond(tester);
@@ -147,9 +170,7 @@ void main() {
     Navigator.of(tester.element(find.byType(SettingsScreen))).pop();
     await settle(tester);
 
-    for (var i = 0; i < 3; i++) {
-      await rewards.startGame('pond_fish_catch', requestId: 'pre-$i');
-    }
+    await usePlays(3);
     await tester.pump();
     await openPond(tester);
     expect(find.text('Premium: play as much as you like!'), findsOneWidget);

@@ -135,6 +135,10 @@ class GameSessionManager extends ChangeNotifier {
   Stream<GameEvent> get events => _events.stream;
 
   double get roundLength => def.roundSeconds * (settings.simpleMode ? 1.25 : 1.0);
+
+  /// Seconds actually played so far; the timer does not run while paused.
+  double get playedSeconds => roundLength - remaining;
+  bool _reportedPlay = false;
   double get timeFraction => (remaining / roundLength).clamp(0.0, 1.0);
   bool get acceptsInput => phase == SessionPhase.playing;
 
@@ -149,6 +153,12 @@ class GameSessionManager extends ChangeNotifier {
         final before = remaining.ceil();
         remaining = math.max(0, remaining - dt);
         if (remaining.ceil() != before) notifyListeners();
+        // One minute in, the round counts as one of today's plays, even if
+        // the app is closed before the round ends.
+        if (!_reportedPlay && playedSeconds >= RewardRules.secondsToCountPlay) {
+          _reportedPlay = true;
+          unawaited(reward.recordPlayTime(def.gameId, round.roundId, playedSeconds));
+        }
         if (remaining <= 0) finish();
       case SessionPhase.finishing:
         // Let in-flight animations land while rewards are finalised.
@@ -203,7 +213,7 @@ class GameSessionManager extends ChangeNotifier {
     scene.end();
     notifyListeners();
     await score.close();
-    summary = await reward.completeGame(def.gameId, round.roundId, score.score);
+    summary = await reward.completeGame(def.gameId, round.roundId, score.score, playedSeconds: playedSeconds);
     // Give landing animations a moment before showing results.
     final wait = 0.6 - _finishLinger;
     if (linger && wait > 0) await Future<void>.delayed(Duration(milliseconds: (wait * 1000).round()));

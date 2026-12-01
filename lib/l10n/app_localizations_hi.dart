@@ -92,8 +92,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get resting => 'आराम';
 
   @override
-  String get favoritesEmpty =>
-      'अपने पसंदीदा खेल यहाँ रखने के लिए दिल पर टैप करो!';
+  String get favoritesEmpty => 'अपने पसंदीदा खेल यहाँ रखने के लिए दिल पर टैप करो!';
 
   @override
   String get back => 'वापस';
@@ -251,8 +250,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get htpPickTitle => 'एक खेल चुनो';
 
   @override
-  String get htpPickBody =>
-      'किसी खेल के कार्ड पर टैप करो, फिर \'शुरू करो\' दबाओ।';
+  String get htpPickBody => 'किसी खेल के कार्ड पर टैप करो, फिर \'शुरू करो\' दबाओ।';
 
   @override
   String get htpTapTitle => 'टैप वाले खेल';
@@ -264,8 +262,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get htpDragTitle => 'ड्रैग वाले खेल';
 
   @override
-  String get htpDragBody =>
-      'किसी चीज़ को पकड़ो, उंगली खिसकाओ और सही जगह पर छोड़ दो।';
+  String get htpDragBody => 'किसी चीज़ को पकड़ो, उंगली खिसकाओ और सही जगह पर छोड़ दो।';
 
   @override
   String get htpStarsTitle => 'सितारों से रत्न';
@@ -280,15 +277,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String htpFreeBody(int count) {
-    return 'हर खेल रोज़ $count बार खेल सकते हो। और खेलने के लिए कल आना!';
+    return 'हर खेल रोज़ $count बार खेल सकते हो। 1 मिनट खेलने के बाद ही एक बार गिना जाता है। और खेलने के लिए कल आना!';
   }
 
   @override
   String get htpFavTitle => 'पसंदीदा रखो';
 
   @override
-  String get htpFavBody =>
-      'किसी खेल के दिल पर टैप करो, वह \'पसंदीदा\' में मिलेगा।';
+  String get htpFavBody => 'किसी खेल के दिल पर टैप करो, वह \'पसंदीदा\' में मिलेगा।';
 
   @override
   String get htpNext => 'आगे';
@@ -578,8 +574,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gamePondFishGoal => 'मछलियों को टैप करके पकड़ो!';
 
   @override
-  String get gamePondFishHowTo =>
-      'तैरती मछली पर टैप करो और उसे टोकरी में डालो।';
+  String get gamePondFishHowTo => 'तैरती मछली पर टैप करो और उसे टोकरी में डालो।';
 
   @override
   String get gameFlowerBasketName => 'फूलों की टोकरी';
@@ -588,8 +583,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameFlowerBasketGoal => 'खिलते ही फूल तोड़ो!';
 
   @override
-  String get gameFlowerBasketHowTo =>
-      'कली खुलने का इंतज़ार करो, फिर फूल पर टैप करो।';
+  String get gameFlowerBasketHowTo => 'कली खुलने का इंतज़ार करो, फिर फूल पर टैप करो।';
 
   @override
   String get gameStarCollectorName => 'सितारे जमा करो';
@@ -598,8 +592,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameStarCollectorGoal => 'टिमटिमाते सितारे जमा करो!';
 
   @override
-  String get gameStarCollectorHowTo =>
-      'सितारों पर टैप करो। बड़े सुनहरे सितारे बहुत खास हैं!';
+  String get gameStarCollectorHowTo => 'सितारों पर टैप करो। बड़े सुनहरे सितारे बहुत खास हैं!';
 
   @override
   String get gamePenguinFeastName => 'पेंगुइन की दावत';
@@ -608,8 +601,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gamePenguinFeastGoal => 'भूखे नन्हे पेंगुइन को खाना खिलाओ!';
 
   @override
-  String get gamePenguinFeastHowTo =>
-      'उछलती मछली पर टैप करो, वह पेंगुइन के पास जाएगी।';
+  String get gamePenguinFeastHowTo => 'उछलती मछली पर टैप करो, वह पेंगुइन के पास जाएगी।';
 
   @override
   String get gameFireflyName => 'जुगनू पकड़ो';
@@ -618,8 +610,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameFireflyGoal => 'रात के बगीचे को रोशन करो!';
 
   @override
-  String get gameFireflyHowTo =>
-      'चमकते जुगनुओं के उड़ने से पहले उन पर टैप करो।';
+  String get gameFireflyHowTo => 'चमकते जुगनुओं के उड़ने से पहले उन पर टैप करो।';
 
   @override
   String get gameBeachTreasuresName => 'समुद्र तट का खज़ाना';
@@ -628,8 +619,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameBeachTreasuresGoal => 'सीपियाँ और तारा मछली ढूँढो!';
 
   @override
-  String get gameBeachTreasuresHowTo =>
-      'रेत पर पड़े खज़ानों पर टैप करो। सुनहरी सीपियाँ बहुत खास हैं!';
+  String get gameBeachTreasuresHowTo => 'रेत पर पड़े खज़ानों पर टैप करो। सुनहरी सीपियाँ बहुत खास हैं!';
 
   @override
   String get gameRaindropName => 'इंद्रधनुषी बूँदें';
@@ -647,8 +637,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameRocketLaunchGoal => 'रॉकेट को ग्रह पर उतारो!';
 
   @override
-  String get gameRocketLaunchHowTo =>
-      'जब तीर ग्रह की ओर हो, टैप करके रॉकेट छोड़ो!';
+  String get gameRocketLaunchHowTo => 'जब तीर ग्रह की ओर हो, टैप करके रॉकेट छोड़ो!';
 
   @override
   String get gameBalloonParadeName => 'गुब्बारों की परेड';
@@ -657,8 +646,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameBalloonParadeGoal => 'उड़ते गुब्बारे फोड़ो!';
 
   @override
-  String get gameBalloonParadeHowTo =>
-      'गुब्बारों के उड़ जाने से पहले उन पर टैप करो।';
+  String get gameBalloonParadeHowTo => 'गुब्बारों के उड़ जाने से पहले उन पर टैप करो।';
 
   @override
   String get gameBusyBeeName => 'मधुमक्खी का बगीचा';
@@ -667,8 +655,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameBusyBeeGoal => 'मधुमक्खियों के साथ फूल खिलाओ!';
 
   @override
-  String get gameBusyBeeHowTo =>
-      'जब मधुमक्खी कली पर बैठे, उस पर टैप करो और फूल खिलाओ।';
+  String get gameBusyBeeHowTo => 'जब मधुमक्खी कली पर बैठे, उस पर टैप करो और फूल खिलाओ।';
 
   @override
   String get gameHatchChickName => 'चूज़ा निकालो';
@@ -677,8 +664,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameHatchChickGoal => 'नन्हे चूज़ों को अंडे से निकालो!';
 
   @override
-  String get gameHatchChickHowTo =>
-      'हिलते अंडे पर कुछ बार टैप करो ताकि चूज़ा बाहर आए।';
+  String get gameHatchChickHowTo => 'हिलते अंडे पर कुछ बार टैप करो ताकि चूज़ा बाहर आए।';
 
   @override
   String get gameLadybugName => 'पत्ती पर लेडीबग';
@@ -687,8 +673,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameLadybugGoal => 'लेडीबग को पत्तियों से उड़ाओ!';
 
   @override
-  String get gameLadybugHowTo =>
-      'रेंगती लेडीबग पर टैप करो ताकि वह उड़ जाए। सुनहरी वाली बहुत खास हैं!';
+  String get gameLadybugHowTo => 'रेंगती लेडीबग पर टैप करो ताकि वह उड़ जाए। सुनहरी वाली बहुत खास हैं!';
 
   @override
   String get gameBasketballName => 'बास्केटबॉल चैलेंज';
@@ -697,8 +682,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameBasketballGoal => 'तीर से निशाना लगाकर बास्केट करो!';
 
   @override
-  String get gameBasketballHowTo =>
-      'जब तीर बास्केट की ओर हो, \'फेंको!\' पर टैप करो।';
+  String get gameBasketballHowTo => 'जब तीर बास्केट की ओर हो, \'फेंको!\' पर टैप करो।';
 
   @override
   String get gameGemMineName => 'रत्न ढूँढो';
@@ -707,8 +691,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameGemMineGoal => 'डिब्बे तोड़कर रत्न ढूँढो!';
 
   @override
-  String get gameGemMineHowTo =>
-      'हथौड़े से डिब्बों पर टैप करो। जो डिब्बा निशान से मिलता है, उसमें रत्न है!';
+  String get gameGemMineHowTo => 'हथौड़े से डिब्बों पर टैप करो। जो डिब्बा निशान से मिलता है, उसमें रत्न है!';
 
   @override
   String get gameCupShuffleName => 'कप का खेल';
@@ -717,8 +700,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameCupShuffleGoal => 'कप के नीचे गेंद ढूँढो!';
 
   @override
-  String get gameCupShuffleHowTo =>
-      'गेंद को देखो, उसके कप पर नज़र रखो, फिर जहाँ वह छिपी है वहाँ टैप करो।';
+  String get gameCupShuffleHowTo => 'गेंद को देखो, उसके कप पर नज़र रखो, फिर जहाँ वह छिपी है वहाँ टैप करो।';
 
   @override
   String get gamePatternEggsName => 'अंडों का पैटर्न';
@@ -727,8 +709,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gamePatternEggsGoal => 'अगला अंडा ढूँढो!';
 
   @override
-  String get gamePatternEggsHowTo =>
-      'अंडों का पैटर्न देखो, फिर अगले अंडे पर टैप करो।';
+  String get gamePatternEggsHowTo => 'अंडों का पैटर्न देखो, फिर अगले अंडे पर टैप करो।';
 
   @override
   String get gameCleanRoomName => 'मेरा कमरा साफ़ करो';
@@ -737,8 +718,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameCleanRoomGoal => 'खिलौने, किताबें और कपड़े जगह पर रखो!';
 
   @override
-  String get gameCleanRoomHowTo =>
-      'बिखरी चीज़ पर टैप करके उसे जमाओ, या \'ड्रैग\' चुनकर उसे उसकी जगह ले जाओ।';
+  String get gameCleanRoomHowTo => 'बिखरी चीज़ पर टैप करके उसे जमाओ, या \'ड्रैग\' चुनकर उसे उसकी जगह ले जाओ।';
 
   @override
   String get gameButterflyName => 'तितली पकड़ो';
@@ -747,8 +727,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameButterflyGoal => 'तितलियों को उनके बगीचे तक पहुँचाओ!';
 
   @override
-  String get gameButterflyHowTo =>
-      'उड़ती तितली पर टैप करो, वह बगीचे में चली जाएगी।';
+  String get gameButterflyHowTo => 'उड़ती तितली पर टैप करो, वह बगीचे में चली जाएगी।';
 
   @override
   String get gameWakeOwlsName => 'जागो, नन्हे उल्लू';
@@ -757,19 +736,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameWakeOwlsGoal => 'सोते उल्लुओं को जगाओ!';
 
   @override
-  String get gameWakeOwlsHowTo =>
-      'सोते उल्लू पर टैप करके उसे जगाओ और उड़ते देखो।';
+  String get gameWakeOwlsHowTo => 'सोते उल्लू पर टैप करके उसे जगाओ और उड़ते देखो।';
 
   @override
   String get gameTurtleRescueName => 'नन्हे कछुए बचाओ';
 
   @override
-  String get gameTurtleRescueGoal =>
-      'नन्हे कछुओं को मूंगे की चट्टान तक पहुँचाओ!';
+  String get gameTurtleRescueGoal => 'नन्हे कछुओं को मूंगे की चट्टान तक पहुँचाओ!';
 
   @override
-  String get gameTurtleRescueHowTo =>
-      'नन्हे कछुए पर टैप करो, वह तैरकर अपने घर मूंगे की चट्टान तक जाएगा।';
+  String get gameTurtleRescueHowTo => 'नन्हे कछुए पर टैप करो, वह तैरकर अपने घर मूंगे की चट्टान तक जाएगा।';
 
   @override
   String get gamePearlDiverName => 'मोती गोताखोर';
@@ -787,8 +763,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameIceCreamGoal => 'गिरते स्कूप पकड़ो!';
 
   @override
-  String get gameIceCreamHowTo =>
-      'हर स्कूप पकड़ने के लिए कोन को दाएँ-बाएँ खिसकाओ।';
+  String get gameIceCreamHowTo => 'हर स्कूप पकड़ने के लिए कोन को दाएँ-बाएँ खिसकाओ।';
 
   @override
   String get gameJellyfishName => 'चमकती जेलीफ़िश';
@@ -797,8 +772,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameJellyfishGoal => 'नन्हे गोताखोर को जेलीफ़िश से बचाओ!';
 
   @override
-  String get gameJellyfishHowTo =>
-      'हर चमकती जेलीफ़िश को स्क्रीन से बाहर खींचो और समुद्र रोशन करो।';
+  String get gameJellyfishHowTo => 'हर चमकती जेलीफ़िश को स्क्रीन से बाहर खींचो और समुद्र रोशन करो।';
 
   @override
   String get gameBouncyBallsName => 'उछलती गेंदें';
@@ -807,8 +781,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameBouncyBallsGoal => 'हर गेंद को उसकी बाल्टी में डालो!';
 
   @override
-  String get gameBouncyBallsHowTo =>
-      'उछलती गेंद पकड़ो और उसी रंग की बाल्टी में छोड़ दो।';
+  String get gameBouncyBallsHowTo => 'उछलती गेंद पकड़ो और उसी रंग की बाल्टी में छोड़ दो।';
 
   @override
   String get gameFruitMarketName => 'फलों का बाज़ार';
@@ -817,8 +790,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameFruitMarketGoal => 'फलों को सही टोकरी में रखो!';
 
   @override
-  String get gameFruitMarketHowTo =>
-      'ऑर्डर पूरा करने के लिए हर फल को उसकी टोकरी में खींचो।';
+  String get gameFruitMarketHowTo => 'ऑर्डर पूरा करने के लिए हर फल को उसकी टोकरी में खींचो।';
 
   @override
   String get gameTidyUpName => 'सफ़ाई का समय';
@@ -836,8 +808,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameShapeBoxGoal => 'हर आकार को उसके छेद में डालो!';
 
   @override
-  String get gameShapeBoxHowTo =>
-      'गोले, चौकोर और त्रिकोण को उनके जैसे छेदों में खींचो।';
+  String get gameShapeBoxHowTo => 'गोले, चौकोर और त्रिकोण को उनके जैसे छेदों में खींचो।';
 
   @override
   String get gameSockPairsName => 'मोज़ों के जोड़े';
@@ -846,8 +817,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameSockPairsGoal => 'हर मोज़े का जोड़ा ढूँढो!';
 
   @override
-  String get gameSockPairsHowTo =>
-      'हर मोज़े को उस दराज़ में खींचो जिसमें उसका जोड़ीदार मोज़ा है।';
+  String get gameSockPairsHowTo => 'हर मोज़े को उस दराज़ में खींचो जिसमें उसका जोड़ीदार मोज़ा है।';
 
   @override
   String get gameWaterPlantsName => 'पौधों को पानी दो';
@@ -856,8 +826,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameWaterPlantsGoal => 'प्यासे पौधों को पानी देकर खिलाओ!';
 
   @override
-  String get gameWaterPlantsHowTo =>
-      'पानी का डिब्बा प्यासे पौधे के ऊपर ले जाओ और वहीं रोके रखो।';
+  String get gameWaterPlantsHowTo => 'पानी का डिब्बा प्यासे पौधे के ऊपर ले जाओ और वहीं रोके रखो।';
 
   @override
   String get gameFeedPenguinName => 'पेंगुइन को खिलाओ';
@@ -866,8 +835,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameFeedPenguinGoal => 'पेंगुइन को उसकी पसंद की सारी मछलियाँ दो!';
 
   @override
-  String get gameFeedPenguinHowTo =>
-      'बाल्टी से मछली खींचकर भूखे पेंगुइन तक ले जाओ।';
+  String get gameFeedPenguinHowTo => 'बाल्टी से मछली खींचकर भूखे पेंगुइन तक ले जाओ।';
 
   @override
   String get gamePondPathName => 'तालाब का रास्ता';
@@ -885,8 +853,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameSleepingMonsterGoal => 'बच्चों को भगाओ, वरना पापा जाग जाएँगे!';
 
   @override
-  String get gameSleepingMonsterHowTo =>
-      'नन्हे राक्षसों को सोते राक्षस को छूने से पहले स्क्रीन से बाहर खींचो या झटको।';
+  String get gameSleepingMonsterHowTo => 'नन्हे राक्षसों को सोते राक्षस को छूने से पहले स्क्रीन से बाहर खींचो या झटको।';
 
   @override
   String get filterOthers => 'अन्य';
@@ -1208,8 +1175,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameBubbleBathGoal => 'नहाने के बुलबुले फोड़ो!';
 
   @override
-  String get gameBubbleBathHowTo =>
-      'ऊपर उड़ते बुलबुलों को छुओ। बत्तख वाला बुलबुला ढूँढो!';
+  String get gameBubbleBathHowTo => 'ऊपर उड़ते बुलबुलों को छुओ। बत्तख वाला बुलबुला ढूँढो!';
 
   @override
   String get gamePeekabooName => 'झाँकते खरगोश';
@@ -1308,8 +1274,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameRecycleGoal => 'कचरा छाँटने में मदद करो!';
 
   @override
-  String get gameRecycleHowTo =>
-      'काग़ज़, प्लास्टिक और काँच को एक जैसी तस्वीर वाले डिब्बे में खींचो।';
+  String get gameRecycleHowTo => 'काग़ज़, प्लास्टिक और काँच को एक जैसी तस्वीर वाले डिब्बे में खींचो।';
 
   @override
   String get gameSnacksName => 'खाने का समय';
@@ -1327,8 +1292,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameSeasonsGoal => 'गर्मी और सर्दी की चीज़ें छाँटो!';
 
   @override
-  String get gameSeasonsHowTo =>
-      'हर चीज़ को धूप वाली या बर्फ़ वाली तरफ़ खींचो।';
+  String get gameSeasonsHowTo => 'हर चीज़ को धूप वाली या बर्फ़ वाली तरफ़ खींचो।';
 
   @override
   String get gameDayNightName => 'दिन या रात';
@@ -1346,8 +1310,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameGarageGoal => 'हर गाड़ी को घर पहुँचाओ!';
 
   @override
-  String get gameGarageHowTo =>
-      'हर गाड़ी को उसी रंग के दरवाज़े वाले गैराज में खींचो।';
+  String get gameGarageHowTo => 'हर गाड़ी को उसी रंग के दरवाज़े वाले गैराज में खींचो।';
 
   @override
   String get gameMailName => 'छोटा डाकिया';
@@ -1356,8 +1319,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameMailGoal => 'आकार देखकर चिट्ठियाँ पहुँचाओ!';
 
   @override
-  String get gameMailHowTo =>
-      'हर चिट्ठी को उसके टिकट जैसे आकार वाले डिब्बे में खींचो।';
+  String get gameMailHowTo => 'हर चिट्ठी को उसके टिकट जैसे आकार वाले डिब्बे में खींचो।';
 
   @override
   String get gameBigSmallName => 'बड़ा या छोटा';
@@ -1366,8 +1328,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameBigSmallGoal => 'बड़ी और छोटी चीज़ें छाँटो!';
 
   @override
-  String get gameBigSmallHowTo =>
-      'बड़ी चीज़ें बड़े डिब्बे में, छोटी चीज़ें छोटे डिब्बे में खींचो।';
+  String get gameBigSmallHowTo => 'बड़ी चीज़ें बड़े डिब्बे में, छोटी चीज़ें छोटे डिब्बे में खींचो।';
 
   @override
   String get gameShadowName => 'परछाई मिलाओ';
@@ -1376,8 +1337,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameShadowGoal => 'हर तस्वीर को उसकी परछाई से मिलाओ!';
 
   @override
-  String get gameShadowHowTo =>
-      'हर तस्वीर को एक जैसे आकार वाली परछाई पर खींचो।';
+  String get gameShadowHowTo => 'हर तस्वीर को एक जैसे आकार वाली परछाई पर खींचो।';
 
   @override
   String get gameJigsawName => 'पहेली का मज़ा';
@@ -1395,8 +1355,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameSnowmanGoal => 'एक खुशहाल स्नोमैन बनाओ!';
 
   @override
-  String get gameSnowmanHowTo =>
-      'बर्फ़ के गोले, टोपी और मफ़लर को उनकी जगह पर खींचो।';
+  String get gameSnowmanHowTo => 'बर्फ़ के गोले, टोपी और मफ़लर को उनकी जगह पर खींचो।';
 
   @override
   String get gameDressBearName => 'भालू को सजाओ';
@@ -1450,8 +1409,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameColorFinderGoal => 'रंग सीखो!';
 
   @override
-  String get gameColorFinderHowTo =>
-      'जो रंग पूछा जाए, उसी रंग के धब्बे को छुओ।';
+  String get gameColorFinderHowTo => 'जो रंग पूछा जाए, उसी रंग के धब्बे को छुओ।';
 
   @override
   String get gameAnimalsName => 'जानवर दोस्त';
@@ -1541,8 +1499,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameFeelingsGoal => 'खुश, उदास और भी भावनाएँ सीखो!';
 
   @override
-  String get gameFeelingsHowTo =>
-      'जो भावना पूछी जाए, वह दिखाने वाले चेहरे को छुओ।';
+  String get gameFeelingsHowTo => 'जो भावना पूछी जाए, वह दिखाने वाले चेहरे को छुओ।';
 
   @override
   String get gameMoreLessName => 'ज़्यादा या कम';
@@ -1581,4 +1538,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get premiumUnlimited => 'प्रीमियम: जितना चाहो खेलो!';
+
+  @override
+  String get playCountsAfterMinute => '1 मिनट खेलने के बाद ही एक बार गिना जाता है।';
 }

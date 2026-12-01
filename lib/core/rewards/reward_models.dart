@@ -9,6 +9,10 @@ class RewardRules {
   /// there is no way to buy or earn a fourth round.
   static const freePlaysPerDay = 3;
 
+  /// A round only uses up one of the daily plays once the child has actually
+  /// played it this long (pauses excluded). Quitting sooner costs nothing.
+  static const secondsToCountPlay = 60;
+
   /// Maximum points one scoring event may carry (guards against bad input).
   static const maxPointsPerEvent = 50;
 
@@ -79,6 +83,7 @@ class GameRound {
     this.score = 0,
     this.gemsEarned = 0,
     this.status = RoundStatus.active,
+    this.counted = false,
     Set<String>? processedEvents,
   }) : processedEvents = processedEvents ?? <String>{};
 
@@ -92,6 +97,10 @@ class GameRound {
   int score;
   int gemsEarned;
   RoundStatus status;
+
+  /// Whether this round has used up one of the day's plays (see
+  /// [RewardRules.secondsToCountPlay]).
+  bool counted;
 
   /// Score event ids already applied — makes awardScore idempotent.
   final Set<String> processedEvents;
@@ -109,6 +118,7 @@ class GameRound {
     'score': score,
     'gems': gemsEarned,
     'status': status.name,
+    'counted': counted,
     if (status == RoundStatus.active) 'events': processedEvents.toList(),
   };
 
@@ -123,6 +133,8 @@ class GameRound {
     score: j['score'] as int? ?? 0,
     gemsEarned: j['gems'] as int? ?? 0,
     status: RoundStatus.values.byName(j['status'] as String),
+    // Older versions counted every round as soon as it started.
+    counted: j['counted'] as bool? ?? true,
     processedEvents: ((j['events'] as List?) ?? const []).cast<String>().toSet(),
   );
 }

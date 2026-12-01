@@ -173,7 +173,7 @@
     }
   },
   "htpFreeTitle": "Free plays",
-  "htpFreeBody": "Every game can be played {count} times each day. Come back tomorrow for more!",
+  "htpFreeBody": "Every game can be played {count} times each day. A play counts once you have played for 1 minute. Come back tomorrow for more!",
   "@htpFreeBody": {
     "placeholders": {
       "count": {
@@ -990,5 +990,6 @@
       }
     }
   },
-  "premiumUnlimited": "Premium: play as much as you like!"
+  "premiumUnlimited": "Premium: play as much as you like!",
+  "playCountsAfterMinute": "A play counts after 1 minute of playing."
 }
