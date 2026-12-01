@@ -64,7 +64,8 @@ import 'app_localizations_hi.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -72,7 +73,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,15 +86,21 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('es'), Locale('fr'), Locale('hi')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+    Locale('hi'),
+  ];
 
   /// No description provided for @appTitle.
   ///
@@ -232,12 +240,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 free play left today} other{{count} free plays left today}}'**
   String freePlaysLeftToday(int count);
 
-  /// No description provided for @nextPlayCostsGem.
-  ///
-  /// In en, this message translates to:
-  /// **'Next play costs 1 gem'**
-  String get nextPlayCostsGem;
-
   /// No description provided for @play.
   ///
   /// In en, this message translates to:
@@ -274,18 +276,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 gem} other{{count} gems}}'**
   String gemsCount(int count);
 
-  /// No description provided for @noGemsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No gems right now'**
-  String get noGemsTitle;
-
-  /// No description provided for @noGemsBody.
-  ///
-  /// In en, this message translates to:
-  /// **'You used your {count} free plays of this game today. Earn gems in other games, or come back tomorrow!'**
-  String noGemsBody(int count);
-
   /// No description provided for @restingTitle.
   ///
   /// In en, this message translates to:
@@ -307,38 +297,8 @@ abstract class AppLocalizations {
   /// No description provided for @startFailedBody.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong. No gems were used. Please try again.'**
+  /// **'Something went wrong. Please try again.'**
   String get startFailedBody;
-
-  /// No description provided for @playAgainTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Play again?'**
-  String get playAgainTitle;
-
-  /// No description provided for @playAgainBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Free plays are used up for today.\nThis round uses 1 gem.'**
-  String get playAgainBody;
-
-  /// Followed by a gem icon and the balance.
-  ///
-  /// In en, this message translates to:
-  /// **'You have '**
-  String get youHave;
-
-  /// No description provided for @notNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Not now'**
-  String get notNow;
-
-  /// Followed by a gem icon.
-  ///
-  /// In en, this message translates to:
-  /// **'Use 1 '**
-  String get useOneGem;
 
   /// No description provided for @backToGames.
   ///
@@ -364,12 +324,6 @@ abstract class AppLocalizations {
   /// **'{remaining} of {total} left'**
   String freePlaysRemaining(int remaining, int total);
 
-  /// No description provided for @nextRoundUsesGem.
-  ///
-  /// In en, this message translates to:
-  /// **'Next round uses 1 gem'**
-  String get nextRoundUsesGem;
-
   /// No description provided for @comeBackTomorrow.
   ///
   /// In en, this message translates to:
@@ -387,12 +341,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start'**
   String get start;
-
-  /// Followed by a gem icon.
-  ///
-  /// In en, this message translates to:
-  /// **'Start  1'**
-  String get startWithGem;
 
   /// No description provided for @pause.
   ///
@@ -655,7 +603,7 @@ abstract class AppLocalizations {
   /// No description provided for @htpFreeBody.
   ///
   /// In en, this message translates to:
-  /// **'Every game has {count} free plays each day. After that, a round uses 1 gem.'**
+  /// **'Every game can be played {count} times each day. Come back tomorrow for more!'**
   String htpFreeBody(int count);
 
   /// No description provided for @htpFavTitle.
@@ -2775,9 +2723,28 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Look at the pattern and tap the shape that comes next.'**
   String get gameWhatNextHowTo;
+
+  /// No description provided for @dailyLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All played for today!'**
+  String get dailyLimitTitle;
+
+  /// No description provided for @dailyLimitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You played this game {count} times today. Come back tomorrow to play again!'**
+  String dailyLimitBody(int count);
+
+  /// No description provided for @premiumUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium: play as much as you like!'**
+  String get premiumUnlimited;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -2786,7 +2753,8 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'es', 'fr', 'hi'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'es', 'fr', 'hi'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

@@ -12,11 +12,13 @@ import 'package:tap_games_for_kids_sketch/screens/home_screen.dart';
 import 'package:tap_games_for_kids_sketch/screens/hub_screen.dart';
 import 'package:tap_games_for_kids_sketch/screens/intro_screen.dart';
 import 'package:tap_games_for_kids_sketch/screens/play_screen.dart';
+import 'package:tap_games_for_kids_sketch/screens/settings_screen.dart';
 import 'package:tap_games_for_kids_sketch/ui/sketch_widgets.dart';
 
 void main() {
   late RewardService rewards;
   late GameRegistry registry;
+  late AppSettings settings;
 
   Future<void> pumpApp(WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({});
@@ -25,8 +27,12 @@ void main() {
     addTearDown(tester.view.reset);
     registry = GameRegistry();
     registerAllGames(registry);
-    final settings = AppSettings()..muted = true;
-    rewards = RewardService(store: MemoryRewardStore(), isGameEnabled: registry.isEnabled);
+    settings = AppSettings()..muted = true;
+    rewards = RewardService(
+      store: MemoryRewardStore(),
+      isGameEnabled: registry.isEnabled,
+      isPremium: () => settings.isPremium,
+    );
     await rewards.init();
     await tester.pumpWidget(
       TinyThinkApp(rewards: rewards, settings: settings, audio: AudioManager(settings), registry: registry),
@@ -104,46 +110,53 @@ void main() {
     expect(dots(2), findsOneWidget);
   });
 
-  testWidgets('fourth round asks before spending a gem', (tester) async {
+  testWidgets('after three rounds the game asks to come back tomorrow, even with gems', (tester) async {
     await pumpApp(tester);
-    await rewards.grantGems(2);
+    await rewards.grantGems(5);
+    for (var i = 0; i < 3; i++) {
+      await rewards.startGame('pond_fish_catch', requestId: 'pre-$i');
+    }
+    await tester.pump();
+    expect(dots(0), findsOneWidget, reason: 'the hub card shows no rounds left');
+    await openPond(tester);
+    expect(find.text('Come back tomorrow for more free plays!'), findsOneWidget);
+    await tester.tap(find.text('Start'), warnIfMissed: false);
+    await settle(tester);
+    expect(find.byType(PlayScreen), findsNothing);
+    expect(find.byType(IntroScreen), findsOneWidget);
+    expect(rewards.getGemBalance(), 5, reason: 'gems never buy extra rounds');
+  });
+
+  testWidgets('the debug Premium switch is in Settings, off by default, and lifts the limit', (tester) async {
+    await pumpApp(tester);
+    expect(settings.isPremium, isFalse);
+    await tester.tap(find.bySemanticsLabel('Settings'));
+    await settle(tester);
+    // The settings list is lazy: scroll until the row is built, then fully on screen.
+    await tester.scrollUntilVisible(
+      find.text('Premium'),
+      200,
+      scrollable: find.descendant(of: find.byType(SettingsScreen), matching: find.byType(Scrollable)).first,
+    );
+    await tester.ensureVisible(find.text('Premium'));
+    await settle(tester);
+    expect(find.text('Developer (debug builds only)'), findsOneWidget);
+    await tester.tap(find.text('Premium'));
+    await tester.pump();
+    expect(settings.isPremium, isTrue);
+    Navigator.of(tester.element(find.byType(SettingsScreen))).pop();
+    await settle(tester);
+
     for (var i = 0; i < 3; i++) {
       await rewards.startGame('pond_fish_catch', requestId: 'pre-$i');
     }
     await tester.pump();
     await openPond(tester);
-    await tester.tap(find.text('Start  1'));
-    await settle(tester);
-    expect(find.text('Play again?'), findsOneWidget);
-    expect(rewards.getGemBalance(), 2, reason: 'nothing charged before confirming');
-
-    await tester.tap(find.text('Not now'));
-    await settle(tester);
-    expect(rewards.getGemBalance(), 2);
-
-    await tester.tap(find.text('Start  1'));
-    await settle(tester);
-    await tester.tap(find.text('Use 1 '));
+    expect(find.text('Premium: play as much as you like!'), findsOneWidget);
+    await tester.tap(find.text('Start'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.byType(PlayScreen), findsOneWidget);
-    expect(rewards.getGemBalance(), 1);
-  });
-
-  testWidgets('no gems shows a friendly message and never starts', (tester) async {
-    await pumpApp(tester);
-    for (var i = 0; i < 3; i++) {
-      await rewards.startGame('pond_fish_catch', requestId: 'pre-$i');
-    }
-    await tester.pump();
-    await openPond(tester);
-    await tester.tap(find.text('Start'));
-    await settle(tester);
-    expect(find.text('No gems right now'), findsOneWidget);
-    await tester.tap(find.text('Back to games'));
-    await settle(tester);
-    expect(find.text('Tap & Drag Games'), findsOneWidget);
-    expect(rewards.getGemBalance(), 0);
   });
 
   testWidgets('hub cards fit on phones and iPads in both orientations', (tester) async {

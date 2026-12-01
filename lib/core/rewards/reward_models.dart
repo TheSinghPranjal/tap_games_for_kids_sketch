@@ -4,8 +4,10 @@ library;
 class RewardRules {
   RewardRules._();
   static const pointsPerGem = 20;
+
+  /// Rounds per game per local day without premium. This is a hard limit:
+  /// there is no way to buy or earn a fourth round.
   static const freePlaysPerDay = 3;
-  static const extraRoundCost = 1;
 
   /// Maximum points one scoring event may carry (guards against bad input).
   static const maxPointsPerEvent = 50;
@@ -13,7 +15,9 @@ class RewardRules {
   static int gemsForScore(int score) => score <= 0 ? 0 : score ~/ pointsPerGem;
 }
 
-enum EntryType { free, gem }
+/// How a round was started. [gem] is kept only so rounds saved by older
+/// versions (which sold extra rounds for gems) still load.
+enum EntryType { free, premium, gem }
 
 enum RoundStatus { active, completed, abandoned }
 
@@ -37,6 +41,9 @@ class DailyGameStats {
   final String gameId;
   final String localDate;
   int freePlaysUsed;
+
+  /// Rounds beyond the free ones: premium rounds now (gem-bought rounds in
+  /// older versions). Stored as `paid` for backwards compatibility.
   int paidPlaysUsed;
   int totalScore;
   int totalRoundsCompleted;

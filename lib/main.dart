@@ -21,7 +21,11 @@ Future<void> main() async {
   registerAllGames(registry);
   final settings = AppSettings();
   await settings.load();
-  final rewards = RewardService(store: PrefsRewardStore(), isGameEnabled: registry.isEnabled);
+  final rewards = RewardService(
+    store: PrefsRewardStore(),
+    isGameEnabled: registry.isEnabled,
+    isPremium: () => settings.isPremium,
+  );
   await rewards.init();
 
   final audio = AudioManager(settings)..start();

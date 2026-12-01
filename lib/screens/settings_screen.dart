@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart' hide Ink;
 
 import '../app/app_scope.dart';
@@ -160,6 +161,23 @@ class _SettingsList extends StatelessWidget {
                 ),
               ],
             ),
+            // Developer tools. `kDebugMode` is a compile-time constant, so in
+            // release builds this branch (and its English-only text) is removed
+            // from the app entirely; it can never ship in the store build.
+            if (kDebugMode)
+              _Section(
+                title: 'Developer (debug builds only)',
+                seed: 6,
+                children: [
+                  _SwitchRow(
+                    icon: Doodle.star,
+                    label: 'Premium',
+                    hint: 'No daily limit: play every game more than 3 times a day.',
+                    value: settings.isPremium,
+                    onChanged: settings.setDebugPremium,
+                  ),
+                ],
+              ),
           ],
         ),
       ),

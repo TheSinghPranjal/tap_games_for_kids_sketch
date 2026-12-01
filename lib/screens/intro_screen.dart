@@ -45,14 +45,8 @@ class _IntroScreenState extends State<IntroScreen> with SingleTickerProviderStat
     final def = scope.registry.byId(widget.gameId)!;
     scope.audio.play(Sfx.tap);
     try {
-      var result = await rewards.startGame(def.gameId, requestId: _requestId);
+      final result = await rewards.startGame(def.gameId, requestId: _requestId);
       if (!mounted) return;
-      if (result.status == StartStatus.needsConfirmation) {
-        final ok = await _confirmSpend(result.gemBalance);
-        if (!mounted || ok != true) return;
-        result = await rewards.startGame(def.gameId, requestId: _requestId, confirmSpend: true);
-        if (!mounted) return;
-      }
       final l = context.l10n;
       switch (result.status) {
         case StartStatus.started:
@@ -67,10 +61,10 @@ class _IntroScreenState extends State<IntroScreen> with SingleTickerProviderStat
             ),
           );
           return;
-        case StartStatus.noGems:
+        case StartStatus.dailyLimit:
           await _message(
-            l.noGemsTitle,
-            l.noGemsBody(RewardRules.freePlaysPerDay),
+            l.dailyLimitTitle,
+            l.dailyLimitBody(RewardRules.freePlaysPerDay),
             mood: Mood.sleepy,
             backToGames: true,
           );
@@ -78,65 +72,10 @@ class _IntroScreenState extends State<IntroScreen> with SingleTickerProviderStat
           await _message(l.restingTitle, l.restingBody, mood: Mood.sleepy, backToGames: true);
         case StartStatus.failed:
           await _message(l.oops, l.startFailedBody, mood: Mood.wow);
-        case StartStatus.needsConfirmation:
-          break;
       }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
-  }
-
-  Future<bool?> _confirmSpend(int balance) {
-    return showSketchDialog<bool>(
-      context,
-      builder: (ctx) {
-        final l = ctx.l10n;
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const GemIcon(size: 56),
-            const SizedBox(height: 10),
-            Text(l.playAgainTitle, style: Txt.title, textAlign: TextAlign.center),
-            const SizedBox(height: 8),
-            Text(l.playAgainBody, style: Txt.body, textAlign: TextAlign.center),
-            const SizedBox(height: 6),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(l.youHave, style: Txt.note.soft(ctx)),
-                const GemIcon(size: 20),
-                Text(' $balance', style: Txt.heading),
-              ],
-            ),
-            const SizedBox(height: 18),
-            Row(
-              children: [
-                Expanded(
-                  child: SketchButton(
-                    onTap: () => Navigator.of(ctx).pop(false),
-                    child: Text(l.notNow, style: Txt.body),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: SketchButton(
-                    fill: ctx.palette.surfaceAccent,
-                    onTap: () => Navigator.of(ctx).pop(true),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(l.useOneGem, style: Txt.heading),
-                        const GemIcon(size: 22),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        );
-      },
-    );
   }
 
   Future<void> _message(String title, String text, {Mood mood = Mood.happy, bool backToGames = false}) async {
@@ -188,7 +127,8 @@ class _IntroScreenState extends State<IntroScreen> with SingleTickerProviderStat
     return NotebookPage(
       child: SafeArea(
         child: ListenableBuilder(
-          listenable: Listenable.merge([scope.rewards, scope.registry]),
+          // Settings too: the debug Premium switch changes the limit.
+          listenable: Listenable.merge([scope.rewards, scope.registry, scope.settings]),
           builder: (context, _) {
             final rewards = scope.rewards;
             final remaining = rewards.getRemainingFreePlays(def.gameId);
@@ -257,8 +197,8 @@ class _IntroScreenState extends State<IntroScreen> with SingleTickerProviderStat
                         Text(
                           switch (eligibility) {
                             StartEligibility.free => l.freePlaysRemaining(remaining, RewardRules.freePlaysPerDay),
-                            StartEligibility.needsGem => l.nextRoundUsesGem,
-                            StartEligibility.noGems => l.comeBackTomorrow,
+                            StartEligibility.premium => l.premiumUnlimited,
+                            StartEligibility.dailyLimit => l.comeBackTomorrow,
                             StartEligibility.disabled => l.gameRestingNow,
                           },
                           style: Txt.small.soft(context),
@@ -271,7 +211,12 @@ class _IntroScreenState extends State<IntroScreen> with SingleTickerProviderStat
                             semanticLabel: l.start,
                             fill: p.surfaceAccent,
                             padding: const EdgeInsets.symmetric(vertical: 16),
-                            onTap: _busy || eligibility == StartEligibility.disabled ? null : _start,
+                            onTap:
+                                _busy ||
+                                    eligibility == StartEligibility.disabled ||
+                                    eligibility == StartEligibility.dailyLimit
+                                ? null
+                                : _start,
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Row(
@@ -279,11 +224,7 @@ class _IntroScreenState extends State<IntroScreen> with SingleTickerProviderStat
                                 children: [
                                   const DoodleIcon(Doodle.play, size: 30),
                                   const SizedBox(width: 10),
-                                  Text(
-                                    eligibility == StartEligibility.needsGem ? l.startWithGem : l.start,
-                                    style: Txt.title.copyWith(fontSize: 30),
-                                  ),
-                                  if (eligibility == StartEligibility.needsGem) const GemIcon(size: 28),
+                                  Text(l.start, style: Txt.title.copyWith(fontSize: 30)),
                                 ],
                               ),
                             ),

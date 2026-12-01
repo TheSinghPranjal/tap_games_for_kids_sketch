@@ -25,6 +25,7 @@ class AppSettings extends ChangeNotifier {
   static const _kReduced = 'settings.reducedMotion';
   static const _kSimple = 'settings.simpleMode';
   static const _kFav = 'settings.favorites';
+  static const _kPremium = 'settings.debugPremium';
 
   /// Sound effects off. (Music has its own switch.)
   bool muted = false;
@@ -40,6 +41,14 @@ class AppSettings extends ChangeNotifier {
   /// Slower objects, bigger hit areas and longer rounds for ages ~2-4.
   bool simpleMode = false;
   final Set<String> favorites = {};
+
+  bool _premium = false;
+
+  /// Premium removes the 3-rounds-a-day limit. There are no purchases yet, so
+  /// it can only be switched on from the debug-only Settings toggle: in
+  /// release builds [kDebugMode] is the constant `false`, so this is always
+  /// false and a value stored by a debug build is ignored.
+  bool get isPremium => kDebugMode && _premium;
 
   /// Set from MediaQuery when the OS asks for fewer animations.
   bool systemReducedMotion = false;
@@ -58,6 +67,7 @@ class AppSettings extends ChangeNotifier {
     themeMode = ThemeMode.values.asNameMap()[p.getString(_kTheme)] ?? ThemeMode.system;
     reducedMotion = p.getBool(_kReduced) ?? false;
     simpleMode = p.getBool(_kSimple) ?? false;
+    _premium = kDebugMode && (p.getBool(_kPremium) ?? false);
     favorites
       ..clear()
       ..addAll(p.getStringList(_kFav) ?? const []);
@@ -72,6 +82,12 @@ class AppSettings extends ChangeNotifier {
   void setThemeMode(ThemeMode m) => _set(() => themeMode = m, () => _store.setString(_kTheme, m.name));
   void setReducedMotion(bool v) => _set(() => reducedMotion = v, () => _store.setBool(_kReduced, v));
   void setSimpleMode(bool v) => _set(() => simpleMode = v, () => _store.setBool(_kSimple, v));
+
+  /// Debug builds only; a no-op in release.
+  void setDebugPremium(bool v) {
+    if (!kDebugMode) return;
+    _set(() => _premium = v, () => _store.setBool(_kPremium, v));
+  }
 
   void toggleFavorite(String gameId) => _set(
     () => favorites.contains(gameId) ? favorites.remove(gameId) : favorites.add(gameId),

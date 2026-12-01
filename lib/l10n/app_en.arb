@@ -69,7 +69,6 @@
       }
     }
   },
-  "nextPlayCostsGem": "Next play costs 1 gem",
   "play": "Play",
   "resting": "Resting",
   "favoritesEmpty": "Tap a heart to save your favorite games here!",
@@ -83,30 +82,10 @@
       }
     }
   },
-  "noGemsTitle": "No gems right now",
-  "noGemsBody": "You used your {count} free plays of this game today. Earn gems in other games, or come back tomorrow!",
-  "@noGemsBody": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "restingTitle": "This game is resting",
   "restingBody": "Try another game for now!",
   "oops": "Oops!",
-  "startFailedBody": "Something went wrong. No gems were used. Please try again.",
-  "playAgainTitle": "Play again?",
-  "playAgainBody": "Free plays are used up for today.\nThis round uses 1 gem.",
-  "youHave": "You have ",
-  "@youHave": {
-    "description": "Followed by a gem icon and the balance."
-  },
-  "notNow": "Not now",
-  "useOneGem": "Use 1 ",
-  "@useOneGem": {
-    "description": "Followed by a gem icon."
-  },
+  "startFailedBody": "Something went wrong. Please try again.",
   "backToGames": "Back to games",
   "ok": "OK",
   "freePlaysToday": "Free plays today",
@@ -121,14 +100,9 @@
       }
     }
   },
-  "nextRoundUsesGem": "Next round uses 1 gem",
   "comeBackTomorrow": "Come back tomorrow for more free plays!",
   "gameRestingNow": "This game is resting right now",
   "start": "Start",
-  "startWithGem": "Start  1",
-  "@startWithGem": {
-    "description": "Followed by a gem icon."
-  },
   "pause": "Pause",
   "paused": "Paused",
   "keepPlaying": "Keep playing",
@@ -199,7 +173,7 @@
     }
   },
   "htpFreeTitle": "Free plays",
-  "htpFreeBody": "Every game has {count} free plays each day. After that, a round uses 1 gem.",
+  "htpFreeBody": "Every game can be played {count} times each day. Come back tomorrow for more!",
   "@htpFreeBody": {
     "placeholders": {
       "count": {
@@ -1006,5 +980,15 @@
   "gameFruitsHowTo": "Tap the fruit you are asked to find.",
   "gameWhatNextName": "What Comes Next?",
   "gameWhatNextGoal": "Finish the pattern!",
-  "gameWhatNextHowTo": "Look at the pattern and tap the shape that comes next."
+  "gameWhatNextHowTo": "Look at the pattern and tap the shape that comes next.",
+  "dailyLimitTitle": "All played for today!",
+  "dailyLimitBody": "You played this game {count} times today. Come back tomorrow to play again!",
+  "@dailyLimitBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "premiumUnlimited": "Premium: play as much as you like!"
 }

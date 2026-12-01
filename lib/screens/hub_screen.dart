@@ -287,15 +287,7 @@ class _GameCard extends StatelessWidget {
   const _GameCard({required this.def});
   final GameDefinition def;
 
-  /// A yellow highlighter swipe under each line of the name.
-  static final _nameStyle = Txt.body.copyWith(
-    fontSize: 17,
-    fontWeight: FontWeight.w900,
-    height: 1.15,
-    decoration: TextDecoration.underline,
-    decorationColor: Ink.yellow.withValues(alpha: 0.7),
-    decorationThickness: 4,
-  );
+  static final _nameStyle = Txt.body.copyWith(fontSize: 17, fontWeight: FontWeight.w900, height: 1.15);
   static final _goalStyle = Txt.small.copyWith(fontSize: 14);
   static final _playStyle = Txt.heading.copyWith(fontSize: 22);
 
@@ -444,23 +436,13 @@ class _GameCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 6),
                   const Spacer(),
-                  if (used < RewardRules.freePlaysPerDay)
-                    Semantics(
-                      label: l.freePlaysLeftToday(RewardRules.freePlaysPerDay - used),
-                      child: FreePlayDots(remaining: RewardRules.freePlaysPerDay - used, size: 14),
-                    )
-                  else
-                    Semantics(
-                      label: l.nextPlayCostsGem,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text('1', style: Txt.body.copyWith(fontSize: 15)),
-                          const SizedBox(width: 3),
-                          const GemIcon(size: 18),
-                        ],
-                      ),
-                    ),
+                  // Empty dots once today's rounds are used up.
+                  Semantics(
+                    label: used < RewardRules.freePlaysPerDay
+                        ? l.freePlaysLeftToday(RewardRules.freePlaysPerDay - used)
+                        : l.comeBackTomorrow,
+                    child: FreePlayDots(remaining: (RewardRules.freePlaysPerDay - used).clamp(0, 3), size: 14),
+                  ),
                 ],
               ),
               const SizedBox(height: 8),

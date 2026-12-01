@@ -9,9 +9,11 @@ export 'reward_models.dart';
 
 typedef Clock = DateTime Function();
 
-enum StartEligibility { free, needsGem, noGems, disabled }
+/// [free]: one of today's free rounds is left. [premium]: no daily limit.
+/// [dailyLimit]: today's free rounds are used up; come back tomorrow.
+enum StartEligibility { free, premium, dailyLimit, disabled }
 
-enum StartStatus { started, needsConfirmation, noGems, disabled, failed }
+enum StartStatus { started, dailyLimit, disabled, failed }
 
 class StartResult {
   const StartResult(this.status, {this.round, required this.gemBalance});
@@ -59,20 +61,26 @@ class RoundSummary {
 /// Every game goes through this service; no game computes gems itself.
 ///
 /// All mutations are serialised, persisted as one document, and rolled back
-/// in memory if persistence fails, so a failed start never costs a gem.
+/// in memory if persistence fails, so a failed start never uses up a round.
 class RewardService extends ChangeNotifier {
   RewardService({
     required RewardStore store,
     Clock? clock,
     bool Function(String gameId)? isGameEnabled,
+    bool Function()? isPremium,
     this.playerId = 'local-player',
   }) : _store = store,
        _clock = clock ?? DateTime.now,
-       _isEnabled = isGameEnabled ?? ((_) => true);
+       _isEnabled = isGameEnabled ?? ((_) => true),
+       _isPremium = isPremium ?? (() => false);
 
   final RewardStore _store;
   final Clock _clock;
   final bool Function(String gameId) _isEnabled;
+
+  /// Premium players have no daily round limit.
+  final bool Function() _isPremium;
+  bool get isPremium => _isPremium();
   final String playerId;
 
   late RewardState _state = RewardState(playerId: playerId);
@@ -122,7 +130,7 @@ class RewardService extends ChangeNotifier {
   StartEligibility canStartGame(String gameId) {
     if (!_isEnabled(gameId)) return StartEligibility.disabled;
     if (getRemainingFreePlays(gameId) > 0) return StartEligibility.free;
-    return _state.gemBalance >= RewardRules.extraRoundCost ? StartEligibility.needsGem : StartEligibility.noGems;
+    return _isPremium() ? StartEligibility.premium : StartEligibility.dailyLimit;
   }
 
   List<RewardTransaction> getRewardHistory() => List.unmodifiable(_state.transactions.reversed);
@@ -152,11 +160,10 @@ class RewardService extends ChangeNotifier {
 
   // -------------------------------------------------------------- mutations
 
-  /// Starts a round. Free rounds start immediately; once the three daily free
-  /// rounds are used, the caller must pass [confirmSpend] after the child
-  /// agrees to spend a gem. Repeating a [requestId] returns the same round
-  /// instead of starting (or charging for) another.
-  Future<StartResult> startGame(String gameId, {required String requestId, bool confirmSpend = false}) {
+  /// Starts a round. Each game allows [RewardRules.freePlaysPerDay] rounds a
+  /// day; after that only premium players can start more. Repeating a
+  /// [requestId] returns the same round instead of starting another.
+  Future<StartResult> startGame(String gameId, {required String requestId}) {
     return _synchronized(() async {
       final existing = _state.startRequests[requestId];
       if (existing != null && _state.rounds[existing] != null) {
@@ -166,14 +173,12 @@ class RewardService extends ChangeNotifier {
       switch (eligibility) {
         case StartEligibility.disabled:
           return StartResult(StartStatus.disabled, gemBalance: _state.gemBalance);
-        case StartEligibility.noGems:
-          return StartResult(StartStatus.noGems, gemBalance: _state.gemBalance);
-        case StartEligibility.needsGem when !confirmSpend:
-          return StartResult(StartStatus.needsConfirmation, gemBalance: _state.gemBalance);
-        case StartEligibility.free || StartEligibility.needsGem:
+        case StartEligibility.dailyLimit:
+          return StartResult(StartStatus.dailyLimit, gemBalance: _state.gemBalance);
+        case StartEligibility.free || StartEligibility.premium:
           break;
       }
-      final paid = eligibility == StartEligibility.needsGem;
+      final premium = eligibility == StartEligibility.premium;
       try {
         final round = await _mutate(() {
           final now = _clock();
@@ -188,23 +193,11 @@ class RewardService extends ChangeNotifier {
             playerId: playerId,
             gameId: gameId,
             startedAt: now,
-            entryType: paid ? EntryType.gem : EntryType.free,
+            entryType: premium ? EntryType.premium : EntryType.free,
             localDate: date,
           );
-          if (paid) {
-            if (_state.gemBalance < RewardRules.extraRoundCost) throw StateError('Insufficient gems');
-            _state.gemBalance -= RewardRules.extraRoundCost;
+          if (premium) {
             stats.paidPlaysUsed++;
-            _state.transactions.add(
-              RewardTransaction(
-                transactionId: _id('tx'),
-                roundId: round.roundId,
-                type: TxType.spent,
-                amount: RewardRules.extraRoundCost,
-                reason: 'extra round: $gameId',
-                createdAt: now,
-              ),
-            );
           } else {
             stats.freePlaysUsed++;
           }

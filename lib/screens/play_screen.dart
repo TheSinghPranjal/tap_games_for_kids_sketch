@@ -424,7 +424,7 @@ class _ResultsCard extends StatelessWidget {
                 child: SketchButton(
                   fill: p.tint(Ink.pink),
                   radius: 24,
-                  onTap: eligibility == StartEligibility.free || eligibility == StartEligibility.needsGem
+                  onTap: eligibility == StartEligibility.free || eligibility == StartEligibility.premium
                       ? () => Navigator.of(
                           context,
                         ).pushReplacement(MaterialPageRoute(builder: (_) => IntroScreen(gameId: session.def.gameId)))
@@ -434,15 +434,14 @@ class _ResultsCard extends StatelessWidget {
                     children: [
                       const DoodleIcon(Doodle.replay),
                       const SizedBox(width: 6),
-                      Text(eligibility == StartEligibility.needsGem ? '1' : l.again, style: Txt.heading),
-                      if (eligibility == StartEligibility.needsGem) const GemIcon(size: 22),
+                      Text(l.again, style: Txt.heading),
                     ],
                   ),
                 ),
               ),
             ],
           ),
-          if (eligibility == StartEligibility.noGems) ...[
+          if (eligibility == StartEligibility.dailyLimit) ...[
             const SizedBox(height: 8),
             Text(l.freePlaysDone, style: Txt.small.soft(context), textAlign: TextAlign.center),
           ],

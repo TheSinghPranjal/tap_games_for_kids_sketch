@@ -6,14 +6,20 @@ void main() {
   late MemoryRewardStore store;
   late DateTime now;
   late Set<String> disabled;
+  var premium = false;
 
-  RewardService make() => RewardService(store: store, clock: () => now, isGameEnabled: (id) => !disabled.contains(id));
+  RewardService make() => RewardService(
+    store: store,
+    clock: () => now,
+    isGameEnabled: (id) => !disabled.contains(id),
+    isPremium: () => premium,
+  );
 
   var req = 0;
   String nextReq() => 'req-${req++}';
 
-  Future<GameRound> start(RewardService s, String game, {bool confirm = false}) async {
-    final r = await s.startGame(game, requestId: nextReq(), confirmSpend: confirm);
+  Future<GameRound> start(RewardService s, String game) async {
+    final r = await s.startGame(game, requestId: nextReq());
     expect(r.status, StartStatus.started);
     return r.round!;
   }
@@ -22,6 +28,7 @@ void main() {
     store = MemoryRewardStore();
     now = DateTime(2026, 10, 28, 10);
     disabled = {};
+    premium = false;
   });
 
   group('Rule A: score to gem conversion', () {
@@ -94,20 +101,22 @@ void main() {
     });
   });
 
-  group('Rule C/D: daily free plays and gem spending', () {
-    test('three free rounds per game, fourth needs a gem', () async {
+  group('Rule C/D: three rounds per game per day, unlimited with premium', () {
+    test('three rounds per game; the fourth is refused even with gems', () async {
       final s = make();
       await s.init();
+      await s.grantGems(10);
       expect(s.getRemainingFreePlays('pond'), 3);
       for (var i = 0; i < 3; i++) {
         final r = await start(s, 'pond');
         expect(r.entryType, EntryType.free);
       }
       expect(s.getRemainingFreePlays('pond'), 0);
-      expect(s.canStartGame('pond'), StartEligibility.noGems);
-      final res = await s.startGame('pond', requestId: nextReq(), confirmSpend: true);
-      expect(res.status, StartStatus.noGems);
-      expect(s.getGemBalance(), 0);
+      expect(s.canStartGame('pond'), StartEligibility.dailyLimit);
+      final res = await s.startGame('pond', requestId: nextReq());
+      expect(res.status, StartStatus.dailyLimit);
+      expect(s.getGemBalance(), 10, reason: 'gems can no longer buy rounds');
+      expect(s.getRewardHistory().where((t) => t.type == TxType.spent), isEmpty);
     });
 
     test('counts are independent per game', () async {
@@ -120,90 +129,58 @@ void main() {
       expect((await start(s, 'butterfly')).entryType, EntryType.free);
     });
 
-    test('paid round requires confirmation and costs exactly one gem', () async {
-      final s = make();
-      await s.init();
-      await s.grantGems(7);
-      for (var i = 0; i < 3; i++) {
-        await start(s, 'pond');
-      }
-      expect(s.getGemBalance(), 7);
-      final unconfirmed = await s.startGame('pond', requestId: nextReq());
-      expect(unconfirmed.status, StartStatus.needsConfirmation);
-      expect(s.getGemBalance(), 7, reason: 'never charge silently');
-
-      final r = await start(s, 'pond', confirm: true);
-      expect(r.entryType, EntryType.gem);
-      expect(s.getGemBalance(), 6);
-      final spent = s.getRewardHistory().where((t) => t.type == TxType.spent).toList();
-      expect(spent, hasLength(1));
-      expect(spent.single.amount, 1);
-      expect(spent.single.roundId, r.roundId);
-      expect(s.getDailyPlayStats()['pond']!.paidPlaysUsed, 1);
-    });
-
-    test('free rounds never cost gems even when confirmSpend is passed', () async {
+    test('premium has no daily limit and never spends gems', () async {
+      premium = true;
       final s = make();
       await s.init();
       await s.grantGems(2);
-      await start(s, 'pond', confirm: true);
+      for (var i = 0; i < 3; i++) {
+        expect((await start(s, 'pond')).entryType, EntryType.free, reason: 'free rounds are used first');
+      }
+      expect(s.canStartGame('pond'), StartEligibility.premium);
+      for (var i = 0; i < 7; i++) {
+        expect((await start(s, 'pond')).entryType, EntryType.premium);
+      }
+      expect(s.getDailyPlayStats()['pond']!.paidPlaysUsed, 7);
       expect(s.getGemBalance(), 2);
     });
 
-    test('balance never goes negative', () async {
+    test('switching premium off brings the limit back the same day', () async {
+      premium = true;
       final s = make();
       await s.init();
-      await s.grantGems(1);
-      for (var i = 0; i < 3; i++) {
+      for (var i = 0; i < 4; i++) {
         await start(s, 'pond');
       }
-      await start(s, 'pond', confirm: true);
-      expect(s.getGemBalance(), 0);
-      final again = await s.startGame('pond', requestId: nextReq(), confirmSpend: true);
-      expect(again.status, StartStatus.noGems);
-      expect(s.getGemBalance(), 0);
+      premium = false;
+      expect(s.canStartGame('pond'), StartEligibility.dailyLimit);
+      expect((await s.startGame('pond', requestId: nextReq())).status, StartStatus.dailyLimit);
     });
 
-    test('rapid repeated Start with one request id charges once', () async {
+    test('rapid repeated Start with one request id starts one round', () async {
       final s = make();
       await s.init();
-      await s.grantGems(5);
-      for (var i = 0; i < 3; i++) {
-        await start(s, 'pond');
-      }
-      final results = await Future.wait([
-        for (var i = 0; i < 5; i++) s.startGame('pond', requestId: 'same-tap', confirmSpend: true),
-      ]);
+      final results = await Future.wait([for (var i = 0; i < 5; i++) s.startGame('pond', requestId: 'same-tap')]);
       expect(results.every((r) => r.started), isTrue);
       expect(results.map((r) => r.round!.roundId).toSet(), hasLength(1));
-      expect(s.getGemBalance(), 4);
+      expect(s.getRemainingFreePlays('pond'), 2);
     });
 
-    test('concurrent free starts with different requests never exceed the limit', () async {
+    test('concurrent starts with different requests never exceed the limit', () async {
       final s = make();
       await s.init();
       final results = await Future.wait([for (var i = 0; i < 6; i++) s.startGame('pond', requestId: 'r$i')]);
       expect(results.where((r) => r.started), hasLength(3));
-      expect(results.where((r) => r.status == StartStatus.noGems), hasLength(3));
+      expect(results.where((r) => r.status == StartStatus.dailyLimit), hasLength(3));
     });
 
-    test('failed initialisation does not deduct a gem or use a free play', () async {
+    test('a failed start does not use up a round', () async {
       final s = make();
       await s.init();
-      await s.grantGems(3);
       store.failNextSaves = 1;
-      final failedFree = await s.startGame('pond', requestId: nextReq());
-      expect(failedFree.status, StartStatus.failed);
+      final failed = await s.startGame('pond', requestId: nextReq());
+      expect(failed.status, StartStatus.failed);
       expect(s.getRemainingFreePlays('pond'), 3);
-
-      for (var i = 0; i < 3; i++) {
-        await start(s, 'pond');
-      }
-      store.failNextSaves = 1;
-      final failedPaid = await s.startGame('pond', requestId: nextReq(), confirmSpend: true);
-      expect(failedPaid.status, StartStatus.failed);
-      expect(s.getGemBalance(), 3);
-      expect(s.getRewardHistory().where((t) => t.type == TxType.spent), isEmpty);
     });
 
     test('disabled games cannot start', () async {
@@ -217,16 +194,12 @@ void main() {
   });
 
   group('Rule E: no refunds', () {
-    test('quitting a paid round early keeps it used and the gem spent', () async {
+    test('quitting a round early still counts it as played', () async {
       final s = make();
       await s.init();
-      await s.grantGems(2);
-      for (var i = 0; i < 3; i++) {
-        await start(s, 'pond');
-      }
-      final r = await start(s, 'pond', confirm: true);
+      final r = await start(s, 'pond');
       await s.completeGame('pond', r.roundId, 0);
-      expect(s.getGemBalance(), 1);
+      expect(s.getRemainingFreePlays('pond'), 2);
     });
 
     test('a round left active by a crash is abandoned on restart but keeps gems', () async {
